@@ -3,6 +3,7 @@ package io.nextwavelab.nextofferwall.internal
 import java.net.URLEncoder
 import java.nio.ByteBuffer
 import java.nio.charset.CodingErrorAction
+import java.util.Locale
 
 /** Fills the placeholders of an offerwall page address on the device. */
 internal object UrlTemplate {
@@ -11,7 +12,7 @@ internal object UrlTemplate {
         URLEncoder.encode(value, "UTF-8").replace("+", "%20")
 
     private val DECISION_SLOT = Regex("([?&])[A-Za-z0-9_-]+=\\{decision_id\\}(&|$)")
-    private val AD_SLOT = Regex("\\{(gaid|idfa|ad_id)\\}")
+    private val AD_SLOT = Regex("\\{(gaid|idfa|ad_id|ad_id_32|ad_id_upper|ad_id_32_upper)\\}")
 
     internal fun dropDecisionSlot(template: String): String =
         DECISION_SLOT.replace(template) { m -> if (m.groupValues[2].isNotEmpty()) m.groupValues[1] else "" }.trimEnd('?', '&')
@@ -69,8 +70,13 @@ internal object UrlTemplate {
         return p.base + (if (keep.isNotEmpty()) "?" + keep.joinToString("&") else "") + p.hash
     }
 
-    private fun fillAd(text: String, raw: String): String =
-        text.replace("{gaid}", raw).replace("{idfa}", "").replace("{ad_id}", raw)
+    private fun fillAd(text: String, raw: String): String {
+        val upper = raw.uppercase(Locale.ROOT)
+        return text.replace("{gaid}", raw).replace("{idfa}", "").replace("{ad_id}", raw)
+            .replace("{ad_id_32}", raw.replace("-", ""))
+            .replace("{ad_id_upper}", upper)
+            .replace("{ad_id_32_upper}", upper.replace("-", ""))
+    }
 
     /** Removes every parameter whose value is an advertising ID placeholder that would be filled with nothing. Unchanged when there is none. */
     private fun dropEmptyAdSlots(url: String, raw: String): String {
@@ -91,6 +97,9 @@ internal object UrlTemplate {
      * {gaid}     the advertising ID on Android
      * {idfa}     nothing on Android
      * {ad_id}    same value as {gaid} on Android
+     * {ad_id_32}        the advertising ID without hyphens (32 characters, lower case)
+     * {ad_id_upper}     the advertising ID in upper case (36 characters, with hyphens)
+     * {ad_id_32_upper}  the advertising ID in upper case without hyphens (32 characters)
      * {decision_id} normally filled by the server already; filled here only if it is still present
      *
      * No empty advertising ID is ever sent to an offerwall:

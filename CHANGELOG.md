@@ -12,6 +12,9 @@ First release.
   own offerwall opens, exactly as before.
 - `setTag` hands the decision ID to an offerwall's own field right before it opens.
 - `setUserId` and `setAdvertisingId`. The advertising ID never leaves the device as it is.
+- A web offerwall's address can carry the advertising ID as 32 characters without hyphens, for offerwalls that take
+  it in that form.
+- It can also carry the advertising ID in upper case, with or without hyphens.
 - No dependency on any offerwall company's SDK.
 - Android 5.0 (API 21) and later; iOS 13.0 and later.
 

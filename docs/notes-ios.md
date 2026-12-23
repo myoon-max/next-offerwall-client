@@ -26,10 +26,3 @@ and again after each page has loaded, so that an offerwall page is always loaded
 
 - Your app must show the App Tracking Transparency prompt (the system's "Allow tracking?" question).
 - Users who have iCloud Private Relay turned on cannot use adjoe.
-
-## TyrAds
-
-- TyrAds is supported in apps built with Unity, Flutter or React Native. TyrAds publishes no SDK for a native
-  (Swift or Objective-C) app.
-- In those apps, keep your TyrAds integration and register your existing open call with `registerSdkWall`.
-

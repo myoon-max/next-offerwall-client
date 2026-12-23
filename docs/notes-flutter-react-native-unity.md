@@ -89,8 +89,3 @@ NextOfferwall.Show("main");
 
 - Open calls run on Unity's main thread.
 - In the Unity Editor there is no Android or iOS underneath: `Show` opens your default offerwall directly.
-
-## TyrAds
-
-In these three, TyrAds is used through the TyrAds integration your app already has: register its open call with
-`registerSdkWall`.

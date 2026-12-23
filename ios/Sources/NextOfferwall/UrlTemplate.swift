@@ -120,13 +120,18 @@ enum UrlTemplate {
     }
 
     private static func fillAd(_ text: String, _ raw: String, _ os: OSKind) -> String {
-        text.replacingOccurrences(of: "{gaid}", with: os == .android ? raw : "")
+        let upper = raw.uppercased()
+        return text.replacingOccurrences(of: "{gaid}", with: os == .android ? raw : "")
             .replacingOccurrences(of: "{idfa}", with: os == .ios ? raw : "")
             .replacingOccurrences(of: "{ad_id}", with: raw)
+            .replacingOccurrences(of: "{ad_id_32}", with: raw.replacingOccurrences(of: "-", with: ""))
+            .replacingOccurrences(of: "{ad_id_upper}", with: upper)
+            .replacingOccurrences(of: "{ad_id_32_upper}", with: upper.replacingOccurrences(of: "-", with: ""))
     }
 
     private static func hasAdSlot(_ value: String) -> Bool {
         value.contains("{gaid}") || value.contains("{idfa}") || value.contains("{ad_id}")
+            || value.contains("{ad_id_32}") || value.contains("{ad_id_upper}") || value.contains("{ad_id_32_upper}")
     }
 
     /// Removes every parameter whose value is an advertising ID placeholder that would be filled with nothing.
@@ -148,6 +153,9 @@ enum UrlTemplate {
     /// {idfa}     the advertising ID on iOS
     /// {gaid}     nothing on iOS
     /// {ad_id}    same value as {idfa} on iOS
+    /// {ad_id_32}        the advertising ID without hyphens (32 characters, lower case)
+    /// {ad_id_upper}     the advertising ID in upper case (36 characters, with hyphens)
+    /// {ad_id_32_upper}  the advertising ID in upper case without hyphens (32 characters)
     /// {decision_id} normally filled by the server already; filled here only if it is still present
     ///
     /// No empty advertising ID is ever sent to an offerwall:
