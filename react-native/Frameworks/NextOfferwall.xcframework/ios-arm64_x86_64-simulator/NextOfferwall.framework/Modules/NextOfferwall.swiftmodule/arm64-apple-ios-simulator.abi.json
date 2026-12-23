@@ -1,0 +1,2491 @@
+{
+  "ABIRoot": {
+    "kind": "Root",
+    "name": "NextOfferwall",
+    "printedName": "NextOfferwall",
+    "children": [
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "Import",
+        "name": "Dispatch",
+        "printedName": "Dispatch",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "NextOfferwallOptions",
+        "printedName": "NextOfferwallOptions",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "baseUrl",
+            "printedName": "baseUrl",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:13NextOfferwall0aB7OptionsV7baseUrlSSvp",
+            "mangledName": "$s13NextOfferwall0aB7OptionsV7baseUrlSSvp",
+            "moduleName": "NextOfferwall",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:13NextOfferwall0aB7OptionsV7baseUrlSSvg",
+                "mangledName": "$s13NextOfferwall0aB7OptionsV7baseUrlSSvg",
+                "moduleName": "NextOfferwall",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:13NextOfferwall0aB7OptionsV7baseUrlSSvs",
+                "mangledName": "$s13NextOfferwall0aB7OptionsV7baseUrlSSvs",
+                "moduleName": "NextOfferwall",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:13NextOfferwall0aB7OptionsV7baseUrlSSvM",
+                "mangledName": "$s13NextOfferwall0aB7OptionsV7baseUrlSSvM",
+                "moduleName": "NextOfferwall",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "debugLogging",
+            "printedName": "debugLogging",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:13NextOfferwall0aB7OptionsV12debugLoggingSbvp",
+            "mangledName": "$s13NextOfferwall0aB7OptionsV12debugLoggingSbvp",
+            "moduleName": "NextOfferwall",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:13NextOfferwall0aB7OptionsV12debugLoggingSbvg",
+                "mangledName": "$s13NextOfferwall0aB7OptionsV12debugLoggingSbvg",
+                "moduleName": "NextOfferwall",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:13NextOfferwall0aB7OptionsV12debugLoggingSbvs",
+                "mangledName": "$s13NextOfferwall0aB7OptionsV12debugLoggingSbvs",
+                "moduleName": "NextOfferwall",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:13NextOfferwall0aB7OptionsV12debugLoggingSbvM",
+                "mangledName": "$s13NextOfferwall0aB7OptionsV12debugLoggingSbvM",
+                "moduleName": "NextOfferwall",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(baseUrl:debugLogging:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NextOfferwallOptions",
+                "printedName": "NextOfferwall.NextOfferwallOptions",
+                "usr": "s:13NextOfferwall0aB7OptionsV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "hasDefaultArg": true,
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "hasDefaultArg": true,
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:13NextOfferwall0aB7OptionsV7baseUrl12debugLoggingACSS_Sbtcfc",
+            "mangledName": "$s13NextOfferwall0aB7OptionsV7baseUrl12debugLoggingACSS_Sbtcfc",
+            "moduleName": "NextOfferwall",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:13NextOfferwall0aB7OptionsV",
+        "mangledName": "$s13NextOfferwall0aB7OptionsV",
+        "moduleName": "NextOfferwall",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "NextOfferwall",
+        "printedName": "NextOfferwall",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "version",
+            "printedName": "version",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:13NextOfferwallAAC7versionSSvpZ",
+            "mangledName": "$s13NextOfferwallAAC7versionSSvpZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:13NextOfferwallAAC7versionSSvgZ",
+                "mangledName": "$s13NextOfferwallAAC7versionSSvgZ",
+                "moduleName": "NextOfferwall",
+                "static": true,
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "defaultBaseUrl",
+            "printedName": "defaultBaseUrl",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:13NextOfferwallAAC14defaultBaseUrlSSvpZ",
+            "mangledName": "$s13NextOfferwallAAC14defaultBaseUrlSSvpZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:13NextOfferwallAAC14defaultBaseUrlSSvgZ",
+                "mangledName": "$s13NextOfferwallAAC14defaultBaseUrlSSvgZ",
+                "moduleName": "NextOfferwall",
+                "static": true,
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "configure",
+            "printedName": "configure(appId:appKey:options:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "NextOfferwall.NextOfferwallOptions?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NextOfferwallOptions",
+                    "printedName": "NextOfferwall.NextOfferwallOptions",
+                    "usr": "s:13NextOfferwall0aB7OptionsV"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:13NextOfferwallAAC9configure5appId0D3Key7optionsySS_SSAA0aB7OptionsVSgtFZ",
+            "mangledName": "$s13NextOfferwallAAC9configure5appId0D3Key7optionsySS_SSAA0aB7OptionsVSgtFZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "setUserId",
+            "printedName": "setUserId(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:13NextOfferwallAAC9setUserIdyySSSgFZ",
+            "mangledName": "$s13NextOfferwallAAC9setUserIdyySSSgFZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "setAdvertisingId",
+            "printedName": "setAdvertisingId(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:13NextOfferwallAAC16setAdvertisingIdyySSSgFZ",
+            "mangledName": "$s13NextOfferwallAAC16setAdvertisingIdyySSSgFZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "registerSdkWall",
+            "printedName": "registerSdkWall(_:isDefault:opener:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "hasDefaultArg": true,
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(UIKit.UIViewController) throws -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UIViewController",
+                    "printedName": "UIKit.UIViewController",
+                    "usr": "c:objc(cs)UIViewController"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:13NextOfferwallAAC15registerSdkWall_9isDefault6openerySS_SbySo16UIViewControllerCKctFZ",
+            "mangledName": "$s13NextOfferwallAAC15registerSdkWall_9isDefault6openerySS_SbySo16UIViewControllerCKctFZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "setTag",
+            "printedName": "setTag(_:tagger:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Swift.String) throws -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:13NextOfferwallAAC6setTag_6taggerySS_ySSKctFZ",
+            "mangledName": "$s13NextOfferwallAAC6setTag_6taggerySS_ySSKctFZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "show",
+            "printedName": "show(from:placement:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UIViewController",
+                "printedName": "UIKit.UIViewController",
+                "usr": "c:objc(cs)UIViewController"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "hasDefaultArg": true,
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:13NextOfferwallAAC4show4from9placementySo16UIViewControllerC_SStFZ",
+            "mangledName": "$s13NextOfferwallAAC4show4from9placementySo16UIViewControllerC_SStFZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "show",
+            "printedName": "show(from:placement:defaultWall:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UIViewController",
+                "printedName": "UIKit.UIViewController",
+                "usr": "c:objc(cs)UIViewController"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "hasDefaultArg": true,
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:13NextOfferwallAAC4show4from9placement11defaultWallySo16UIViewControllerC_S2SSgtFZ",
+            "mangledName": "$s13NextOfferwallAAC4show4from9placement11defaultWallySo16UIViewControllerC_S2SSgtFZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NextOfferwall",
+                "printedName": "NextOfferwall.NextOfferwall",
+                "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwall"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwall(im)init",
+            "mangledName": "$s13NextOfferwallAACABycfc",
+            "moduleName": "NextOfferwall",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Override"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwall",
+        "mangledName": "$s13NextOfferwallAAC",
+        "moduleName": "NextOfferwall",
+        "declAttributes": [
+          "Final",
+          "AccessControl",
+          "RawDocComment",
+          "ObjC"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "NextOfferwallLayerOpenRequest",
+        "printedName": "NextOfferwallLayerOpenRequest",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "id",
+            "printedName": "id",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int64",
+                "printedName": "Swift.Int64",
+                "usr": "s:s5Int64V"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayerOpenRequest(py)requestId",
+            "mangledName": "$s13NextOfferwall0aB16LayerOpenRequestC2ids5Int64Vvp",
+            "moduleName": "NextOfferwall",
+            "objc_name": "requestId",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int64",
+                    "printedName": "Swift.Int64",
+                    "usr": "s:s5Int64V"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayerOpenRequest(im)requestId",
+                "mangledName": "$s13NextOfferwall0aB16LayerOpenRequestC2ids5Int64Vvg",
+                "moduleName": "NextOfferwall",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "wall",
+            "printedName": "wall",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayerOpenRequest(py)wall",
+            "mangledName": "$s13NextOfferwall0aB16LayerOpenRequestC4wallSSvp",
+            "moduleName": "NextOfferwall",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayerOpenRequest(im)wall",
+                "mangledName": "$s13NextOfferwall0aB16LayerOpenRequestC4wallSSvg",
+                "moduleName": "NextOfferwall",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "decisionId",
+            "printedName": "decisionId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayerOpenRequest(py)decisionId",
+            "mangledName": "$s13NextOfferwall0aB16LayerOpenRequestC10decisionIdSSvp",
+            "moduleName": "NextOfferwall",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayerOpenRequest(im)decisionId",
+                "mangledName": "$s13NextOfferwall0aB16LayerOpenRequestC10decisionIdSSvg",
+                "moduleName": "NextOfferwall",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "tagToken",
+            "printedName": "tagToken",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int64",
+                "printedName": "Swift.Int64",
+                "usr": "s:s5Int64V"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayerOpenRequest(py)tagToken",
+            "mangledName": "$s13NextOfferwall0aB16LayerOpenRequestC8tagTokens5Int64Vvp",
+            "moduleName": "NextOfferwall",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int64",
+                    "printedName": "Swift.Int64",
+                    "usr": "s:s5Int64V"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayerOpenRequest(im)tagToken",
+                "mangledName": "$s13NextOfferwall0aB16LayerOpenRequestC8tagTokens5Int64Vvg",
+                "moduleName": "NextOfferwall",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "opened",
+            "printedName": "opened()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayerOpenRequest(im)opened",
+            "mangledName": "$s13NextOfferwall0aB16LayerOpenRequestC6openedyyF",
+            "moduleName": "NextOfferwall",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "failed",
+            "printedName": "failed(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayerOpenRequest(im)failed:",
+            "mangledName": "$s13NextOfferwall0aB16LayerOpenRequestC6failedyySSSgF",
+            "moduleName": "NextOfferwall",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NextOfferwallLayerOpenRequest",
+                "printedName": "NextOfferwall.NextOfferwallLayerOpenRequest",
+                "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayerOpenRequest"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayerOpenRequest(im)init",
+            "mangledName": "$s13NextOfferwall0aB16LayerOpenRequestCACycfc",
+            "moduleName": "NextOfferwall",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Override"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayerOpenRequest",
+        "mangledName": "$s13NextOfferwall0aB16LayerOpenRequestC",
+        "moduleName": "NextOfferwall",
+        "objc_name": "NextOfferwallLayerOpenRequest",
+        "declAttributes": [
+          "Final",
+          "AccessControl",
+          "ObjC",
+          "RawDocComment"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "hasMissingDesignatedInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "NextOfferwallLayer",
+        "printedName": "NextOfferwallLayer",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "coreVersion",
+            "printedName": "coreVersion",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayer(cpy)coreVersion",
+            "mangledName": "$s13NextOfferwall0aB5LayerC11coreVersionSSvpZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayer(cm)coreVersion",
+                "mangledName": "$s13NextOfferwall0aB5LayerC11coreVersionSSvgZ",
+                "moduleName": "NextOfferwall",
+                "static": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "configure",
+            "printedName": "configure(appId:appKey:baseUrl:debugLogging:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayer(cm)configureWithAppId:appKey:baseUrl:debugLogging:",
+            "mangledName": "$s13NextOfferwall0aB5LayerC9configure5appId0E3Key7baseUrl12debugLoggingySS_S2SSgSbtFZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "objc_name": "configureWithAppId:appKey:baseUrl:debugLogging:",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "setUserId",
+            "printedName": "setUserId(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayer(cm)setUserId:",
+            "mangledName": "$s13NextOfferwall0aB5LayerC9setUserIdyySSSgFZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "setAdvertisingId",
+            "printedName": "setAdvertisingId(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayer(cm)setAdvertisingId:",
+            "mangledName": "$s13NextOfferwall0aB5LayerC16setAdvertisingIdyySSSgFZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "registerSdkWall",
+            "printedName": "registerSdkWall(_:isDefault:opener:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(NextOfferwall.NextOfferwallLayerOpenRequest) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NextOfferwallLayerOpenRequest",
+                    "printedName": "NextOfferwall.NextOfferwallLayerOpenRequest",
+                    "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayerOpenRequest"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayer(cm)registerSdkWall:isDefault:opener:",
+            "mangledName": "$s13NextOfferwall0aB5LayerC15registerSdkWall_9isDefault6openerySS_SbyAA0abC11OpenRequestCctFZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "setTag",
+            "printedName": "setTag(_:token:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int64",
+                "printedName": "Swift.Int64",
+                "usr": "s:s5Int64V"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayer(cm)setTag:token:",
+            "mangledName": "$s13NextOfferwall0aB5LayerC6setTag_5tokenySS_s5Int64VtFZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "setOpenCancelHandler",
+            "printedName": "setOpenCancelHandler(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "((Swift.Int64, Swift.String) -> ())?",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.Int64, Swift.String) -> ()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(Swift.Int64, Swift.String)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Int64",
+                            "printedName": "Swift.Int64",
+                            "usr": "s:s5Int64V"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayer(cm)setOpenCancelHandler:",
+            "mangledName": "$s13NextOfferwall0aB5LayerC20setOpenCancelHandleryyys5Int64V_SStcSgFZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "opened",
+            "printedName": "opened(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int64",
+                "printedName": "Swift.Int64",
+                "usr": "s:s5Int64V"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayer(cm)opened:",
+            "mangledName": "$s13NextOfferwall0aB5LayerC6openedyys5Int64VFZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "failed",
+            "printedName": "failed(_:reason:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int64",
+                "printedName": "Swift.Int64",
+                "usr": "s:s5Int64V"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayer(cm)failed:reason:",
+            "mangledName": "$s13NextOfferwall0aB5LayerC6failed_6reasonys5Int64V_SSSgtFZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "show",
+            "printedName": "show(placement:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayer(cm)showWithPlacement:",
+            "mangledName": "$s13NextOfferwall0aB5LayerC4show9placementySSSg_tFZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "objc_name": "showWithPlacement:",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "show",
+            "printedName": "show(placement:defaultWall:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayer(cm)showWithPlacement:defaultWall:",
+            "mangledName": "$s13NextOfferwall0aB5LayerC4show9placement11defaultWallySSSg_AGtFZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "objc_name": "showWithPlacement:defaultWall:",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "show",
+            "printedName": "show(from:placement:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UIViewController",
+                "printedName": "UIKit.UIViewController",
+                "usr": "c:objc(cs)UIViewController"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayer(cm)showFrom:placement:",
+            "mangledName": "$s13NextOfferwall0aB5LayerC4show4from9placementySo16UIViewControllerC_SSSgtFZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "objc_name": "showFrom:placement:",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "show",
+            "printedName": "show(from:placement:defaultWall:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UIViewController",
+                "printedName": "UIKit.UIViewController",
+                "usr": "c:objc(cs)UIViewController"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayer(cm)showFrom:placement:defaultWall:",
+            "mangledName": "$s13NextOfferwall0aB5LayerC4show4from9placement11defaultWallySo16UIViewControllerC_SSSgAJtFZ",
+            "moduleName": "NextOfferwall",
+            "static": true,
+            "objc_name": "showFrom:placement:defaultWall:",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NextOfferwallLayer",
+                "printedName": "NextOfferwall.NextOfferwallLayer",
+                "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayer"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayer(im)init",
+            "mangledName": "$s13NextOfferwall0aB5LayerCACycfc",
+            "moduleName": "NextOfferwall",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Override"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@NextOfferwall@objc(cs)NextOfferwallLayer",
+        "mangledName": "$s13NextOfferwall0aB5LayerC",
+        "moduleName": "NextOfferwall",
+        "objc_name": "NextOfferwallLayer",
+        "declAttributes": [
+          "Final",
+          "AccessControl",
+          "ObjC",
+          "RawDocComment"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "Import",
+        "name": "WebKit",
+        "printedName": "WebKit",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "Import",
+        "name": "CommonCrypto",
+        "printedName": "CommonCrypto",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      }
+    ],
+    "json_format_version": 8
+  },
+  "ConstValues": [
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/AdId.swift",
+      "kind": "StringLiteral",
+      "offset": 449,
+      "length": 38,
+      "value": "\"00000000-0000-0000-0000-000000000000\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Config.swift",
+      "kind": "StringLiteral",
+      "offset": 3344,
+      "length": 5,
+      "value": "\"sdk\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Config.swift",
+      "kind": "StringLiteral",
+      "offset": 3379,
+      "length": 9,
+      "value": "\"webview\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Config.swift",
+      "kind": "StringLiteral",
+      "offset": 3419,
+      "length": 10,
+      "value": "\"external\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Config.swift",
+      "kind": "StringLiteral",
+      "offset": 3457,
+      "length": 8,
+      "value": "\"in_app\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Config.swift",
+      "kind": "BooleanLiteral",
+      "offset": 3613,
+      "length": 4,
+      "value": "true"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Config.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3657,
+      "length": 4,
+      "value": "1500"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Config.swift",
+      "kind": "Array",
+      "offset": 3688,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Config.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3713,
+      "length": 2,
+      "value": "20"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Config.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3733,
+      "length": 2,
+      "value": "30"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Config.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3751,
+      "length": 4,
+      "value": "3600"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Config.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3775,
+      "length": 4,
+      "value": "3000"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Config.swift",
+      "kind": "Array",
+      "offset": 5803,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Config.swift",
+      "kind": "BooleanLiteral",
+      "offset": 5833,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Config.swift",
+      "kind": "Array",
+      "offset": 5870,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Config.swift",
+      "kind": "BooleanLiteral",
+      "offset": 5897,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Config.swift",
+      "kind": "BooleanLiteral",
+      "offset": 6501,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Core.swift",
+      "kind": "StringLiteral",
+      "offset": 1920,
+      "length": 7,
+      "value": "\"1.0.0\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Core.swift",
+      "kind": "StringLiteral",
+      "offset": 1960,
+      "length": 35,
+      "value": "\"https:\/\/next-offerwall.vercel.app\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Core.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2038,
+      "length": 6,
+      "value": "10000"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Core.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2091,
+      "length": 6,
+      "value": "60000"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Core.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2146,
+      "length": 9,
+      "value": "3600000"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Core.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2197,
+      "length": 6,
+      "value": "15000"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Core.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2257,
+      "length": 5,
+      "value": "5000"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Core.swift",
+      "kind": "StringLiteral",
+      "offset": 2296,
+      "length": 11,
+      "value": "\"gaid_hash\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Core.swift",
+      "kind": "StringLiteral",
+      "offset": 2348,
+      "length": 12,
+      "value": "\"ad_limited\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Core.swift",
+      "kind": "BooleanLiteral",
+      "offset": 2411,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Core.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2934,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Core.swift",
+      "kind": "BooleanLiteral",
+      "offset": 2965,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Core.swift",
+      "kind": "BooleanLiteral",
+      "offset": 2997,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Core.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3473,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Core.swift",
+      "kind": "StringLiteral",
+      "offset": 5756,
+      "length": 33,
+      "value": "\"io.nextwavelab.nextofferwall.io\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Core.swift",
+      "kind": "StringLiteral",
+      "offset": 5871,
+      "length": 33,
+      "value": "\"io.nextwavelab.nextofferwall.bg\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Core.swift",
+      "kind": "BooleanLiteral",
+      "offset": 6473,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Core.swift",
+      "kind": "IntegerLiteral",
+      "offset": 6653,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Core.swift",
+      "kind": "BooleanLiteral",
+      "offset": 6929,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Core.swift",
+      "kind": "IntegerLiteral",
+      "offset": 7977,
+      "length": 9,
+      "value": "1000000"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/EventQueue.swift",
+      "kind": "IntegerLiteral",
+      "offset": 786,
+      "length": 3,
+      "value": "500"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/EventQueue.swift",
+      "kind": "IntegerLiteral",
+      "offset": 824,
+      "length": 3,
+      "value": "100"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/EventQueue.swift",
+      "kind": "StringLiteral",
+      "offset": 866,
+      "length": 15,
+      "value": "\"queue_dropped\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/EventQueue.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1566,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/EventQueue.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1595,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/EventQueue.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1629,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/EventQueue.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1861,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/EventQueue.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2006,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/EventQueue.swift",
+      "kind": "BooleanLiteral",
+      "offset": 7614,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Http.swift",
+      "kind": "IntegerLiteral",
+      "offset": 466,
+      "length": 4,
+      "value": "1024"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Http.swift",
+      "kind": "IntegerLiteral",
+      "offset": 473,
+      "length": 4,
+      "value": "1024"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/IosPlatform.swift",
+      "kind": "Dictionary",
+      "offset": 482,
+      "length": 3,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Log.swift",
+      "kind": "BooleanLiteral",
+      "offset": 181,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/NavRules.swift",
+      "kind": "Array",
+      "offset": 332,
+      "length": 57,
+      "value": "[\"play.google.com\", \"apps.apple.com\", \"itunes.apple.com\"]"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/NavRules.swift",
+      "kind": "Array",
+      "offset": 440,
+      "length": 39,
+      "value": "[\"about\", \"data\", \"blob\", \"javascript\"]"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/NextOfferwall.swift",
+      "kind": "BooleanLiteral",
+      "offset": 423,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/NextOfferwall.swift",
+      "kind": "BooleanLiteral",
+      "offset": 3269,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/NextOfferwall.swift",
+      "kind": "StringLiteral",
+      "offset": 4189,
+      "length": 9,
+      "value": "\"default\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/NextOfferwall.swift",
+      "kind": "StringLiteral",
+      "offset": 4943,
+      "length": 9,
+      "value": "\"default\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/NextOfferwallViewController.swift",
+      "kind": "IntegerLiteral",
+      "offset": 984,
+      "length": 1,
+      "value": "3"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/NextOfferwallViewController.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1261,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/NextOfferwallViewController.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1299,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/NextOfferwallViewController.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1339,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/NextOfferwallViewController.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1488,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/NextOfferwallViewController.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1522,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/NextOfferwallViewController.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1559,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/NextOfferwallViewController.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1594,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/NextOfferwallViewController.swift",
+      "kind": "IntegerLiteral",
+      "offset": 7114,
+      "length": 1,
+      "value": "2"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Sha256.swift",
+      "kind": "Array",
+      "offset": 900,
+      "length": 838,
+      "value": "[0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/Store.swift",
+      "kind": "StringLiteral",
+      "offset": 372,
+      "length": 30,
+      "value": "\"io.nextwavelab.nextofferwall\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/UrlTemplate.swift",
+      "kind": "StringLiteral",
+      "offset": 273,
+      "length": 68,
+      "value": "\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-*_\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/UrlTemplate.swift",
+      "kind": "StringLiteral",
+      "offset": 389,
+      "length": 18,
+      "value": "\"0123456789ABCDEF\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/UrlTemplate.swift",
+      "kind": "StringLiteral",
+      "offset": 1103,
+      "length": 45,
+      "value": "\"([?&])[A-Za-z0-9_-]+=\\{decision_id\\}(&|$)\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall\/next-offerwall\/ios\/Sources\/NextOfferwall\/UrlTemplate.swift",
+      "kind": "Array",
+      "offset": 7404,
+      "length": 2,
+      "value": "[]"
+    }
+  ]
+}

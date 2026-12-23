@@ -1,0 +1,10 @@
+{
+  "name": "com.nextwavelab.next-offerwall",
+  "version": "1.0.0",
+  "displayName": "NEXT Offerwall Mediation",
+  "description": "One call opens the offerwall the server picks; your own offerwall stays the default. Android and iOS.",
+  "unity": "6000.0",
+  "author": {
+    "name": "Nextwave Lab"
+  }
+}

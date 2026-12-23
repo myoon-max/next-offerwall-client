@@ -1,0 +1,12 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+node_modules/
+*.log
+.kotlin/
+.cxx/
+.build/
+react-native-next-offerwall-*.tgz

@@ -1,0 +1,44 @@
+group = "io.nextwavelab.nextofferwall.flutter"
+version = "1.0.0"
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath("com.android.tools.build:gradle:8.9.1")
+    }
+}
+
+// Where NEXT Offerwall Mediation for Android (the core) comes from.
+// Until the first public release it is taken from the local Maven folder: this repository's CI puts it there,
+// built from the same commit (android: ./gradlew :next-offerwall:publishToMavenLocal).
+// AT RELEASE change the two marked lines: the repository to JitPack and the name to the tagged one.
+rootProject.allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        mavenLocal() // AT RELEASE: maven { url "https://jitpack.io" }
+    }
+}
+
+apply plugin: "com.android.library"
+
+android {
+    namespace = "io.nextwavelab.nextofferwall.flutter"
+    compileSdk = 35
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    defaultConfig {
+        minSdk = 21
+    }
+}
+
+dependencies {
+    implementation("io.nextwavelab:next-offerwall:1.0.0") // AT RELEASE: "com.github.myoon-max:next-offerwall-client:<tag>" from https://jitpack.io (to be checked once the repository is public)
+}

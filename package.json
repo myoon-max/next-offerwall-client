@@ -1,0 +1,41 @@
+{
+  "name": "react-native-next-offerwall",
+  "version": "1.0.0",
+  "description": "NEXT Offerwall Mediation for React Native. One call opens the offerwall the server picks; your own offerwall stays the default.",
+  "homepage": "https://github.com/myoon-max/next-offerwall-client",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/myoon-max/next-offerwall-client.git"
+  },
+  "private": true,
+  "main": "react-native/src/index.js",
+  "react-native": "react-native/src/index.js",
+  "types": "react-native/src/index.d.ts",
+  "files": [
+    "react-native/src",
+    "react-native/android/build.gradle",
+    "react-native/android/src",
+    "react-native/ios",
+    "react-native/Frameworks",
+    "react-native-next-offerwall.podspec",
+    "react-native.config.js",
+    "app.plugin.js"
+  ],
+  "peerDependencies": {
+    "react": "*",
+    "react-native": ">=0.76.0"
+  },
+  "codegenConfig": {
+    "name": "NextOfferwallSpec",
+    "type": "modules",
+    "jsSrcsDir": "react-native/src",
+    "android": {
+      "javaPackageName": "io.nextwavelab.nextofferwall.reactnative"
+    },
+    "ios": {
+      "modulesProvider": {
+        "NextOfferwall": "RNNextOfferwall"
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+// Android side of react-native-next-offerwall (Java only).
+
+// New architecture unless the app says newArchEnabled=false (React Native 0.82 and later have only the new one).
+def isNewArchitectureEnabled() {
+    return !(rootProject.hasProperty("newArchEnabled") && rootProject.getProperty("newArchEnabled") == "false")
+}
+
+def safeExtGet(prop, fallback) {
+    return rootProject.ext.has(prop) ? rootProject.ext.get(prop) : fallback
+}
+
+apply plugin: "com.android.library"
+if (isNewArchitectureEnabled()) {
+    apply plugin: "com.facebook.react"
+
+    // The same values as codegenConfig in package.json. They are repeated here because this package's package.json
+    // is two folders up (the repository root), where the React Native Gradle plugin does not look for it.
+    react {
+        jsRootDir = file("../src/")
+        libraryName = "NextOfferwallSpec"
+        codegenJavaPackageName = "io.nextwavelab.nextofferwall.reactnative"
+    }
+}
+
+// Where NEXT Offerwall Mediation for Android (the core) comes from.
+// Until the first public release it is taken from the local Maven folder: this repository's CI puts it there,
+// built from the same commit (android: ./gradlew :next-offerwall:publishToMavenLocal).
+// AT RELEASE change the two marked lines: the repository to JitPack and the name to the tagged one.
+rootProject.allprojects {
+    repositories {
+        mavenLocal() // AT RELEASE: maven { url "https://jitpack.io" }
+    }
+}
+
+android {
+    namespace "io.nextwavelab.nextofferwall.reactnative"
+    compileSdkVersion safeExtGet("compileSdkVersion", 35)
+
+    defaultConfig {
+        minSdkVersion safeExtGet("minSdkVersion", 24)
+        buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    sourceSets {
+        main {
+            if (isNewArchitectureEnabled()) {
+                java.srcDirs += ["src/newarch/java"]
+            } else {
+                java.srcDirs += ["src/oldarch/java"]
+            }
+        }
+    }
+}
+
+dependencies {
+    implementation "com.facebook.react:react-android"
+    implementation "io.nextwavelab:next-offerwall:1.0.0" // AT RELEASE: "com.github.myoon-max:next-offerwall-client:<tag>" from https://jitpack.io (to be checked once the repository is public)
+}

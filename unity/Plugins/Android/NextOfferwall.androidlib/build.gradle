@@ -1,0 +1,16 @@
+// Brings the Kotlin standard library into the Unity build. The core (next-offerwall.aar next to this folder,
+// built by this repository's CI from the same commit) is written in Kotlin and needs it at run time;
+// a Unity project does not always have it.
+apply plugin: 'com.android.library'
+
+android {
+    namespace "io.nextwavelab.nextofferwall.unity"
+    compileSdkVersion 34
+    defaultConfig {
+        minSdkVersion 21
+    }
+}
+
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:2.1.20"
+}
