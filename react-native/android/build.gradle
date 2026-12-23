@@ -23,12 +23,10 @@ if (isNewArchitectureEnabled()) {
 }
 
 // Where NEXT Offerwall Mediation for Android (the core) comes from.
-// Until the first public release it is taken from the local Maven folder: this repository's CI puts it there,
-// built from the same commit (android: ./gradlew :next-offerwall:publishToMavenLocal).
-// AT RELEASE change the two marked lines: the repository to JitPack and the name to the tagged one.
+// JitPack builds it from this repository's tag (jitpack.yml).
 rootProject.allprojects {
     repositories {
-        mavenLocal() // AT RELEASE: maven { url "https://jitpack.io" }
+        maven { url "https://jitpack.io" }
     }
 }
 
@@ -63,5 +61,5 @@ android {
 
 dependencies {
     implementation "com.facebook.react:react-android"
-    implementation "io.nextwavelab:next-offerwall:1.0.0" // AT RELEASE: "com.github.myoon-max:next-offerwall-client:<tag>" from https://jitpack.io (to be checked once the repository is public)
+    implementation "com.github.myoon-max:next-offerwall-client:1.0.0-rc2"
 }
