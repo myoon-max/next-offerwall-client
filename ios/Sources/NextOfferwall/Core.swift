@@ -47,8 +47,8 @@ struct LayerOpenTicket {
 /// Decision flow. Rule number one: the offerwall button must never be blocked.
 /// Whatever goes wrong (settings off, time-out, no network, bad answer, unknown wall), the default offerwall opens.
 final class Core {
-    static let version = "1.0.0"
-    static let defaultBaseUrl = "https://next-offerwall.vercel.app"
+    static let version = "1.0.1"
+    static let defaultBaseUrl = "https://nextofferwall.com"
 
     private static let configTimeoutMs = 10_000
     private static let configRetryMs: Int64 = 60_000
@@ -69,7 +69,8 @@ final class Core {
         /// The one web offerwall the server gave most recently (settings answer, or a decide answer without a decision).
         /// Saved on the device; opened when there is no mediation and the app registered no default offerwall of its own.
         var savedFallback: WallConfig?
-        var nextConfigFetchAt: Int64 = 0
+        /// On the clock of sinceBootMs. Not saved: a new app start asks at once.
+        var nextConfigFetchAt = Int64.min
         var configFetching = false
         var keyRejected = false
         var events: EventQueue?
@@ -205,7 +206,17 @@ final class Core {
         if onMain { block() } else { main.async(execute: block) }
     }
 
-    private func nowMs() -> Int64 { Int64(Date().timeIntervalSince1970 * 1000) }
+    /// The time since the device started, sleep included, in milliseconds. It never jumps: the clock the user can set
+    /// is not used for "when are the settings asked for again", so setting the device time forward and back again
+    /// cannot keep the settings from being asked for. (DispatchTime, used by uptimeMs, stands still while the device sleeps.)
+    static func sinceBootMs() -> Int64 {
+        var t = timespec()
+        _ = clock_gettime(CLOCK_MONOTONIC, &t)
+        return Int64(t.tv_sec) * 1000 + Int64(t.tv_nsec) / 1_000_000
+    }
+
+    /// Tests put their own clock here.
+    var bootClock: () -> Int64 = Core.sinceBootMs
 
     private func uptimeMs() -> Int64 { Int64(DispatchTime.now().uptimeNanoseconds / 1_000_000) }
 
@@ -215,26 +226,27 @@ final class Core {
         let newId = id.trimmingCharacters(in: .whitespacesAndNewlines)
         let newKey = key.trimmingCharacters(in: .whitespacesAndNewlines)
         if newId.isEmpty || newKey.isEmpty {
-            Log.e("configure: appId and appKey are required. The default offerwall will open.")
+            Log.e("configure: appId and appKey are required. Copy both from the portal.")
             return
         }
         if let debugLogging = debugLogging { Log.verbose = debugLogging }
         var same = false
+        var address: BaseUrl.Resolved?
         write { s in
             if s.started && s.appId == newId && s.appKey == newKey {
                 same = true
                 return
             }
             if let b = baseUrl {
-                var trimmed = b.trimmingCharacters(in: .whitespacesAndNewlines)
-                while trimmed.hasSuffix("/") { trimmed.removeLast() }
-                s.baseUrl = trimmed
+                let resolved = BaseUrl.resolve(b, builtIn: Core.defaultBaseUrl)
+                s.baseUrl = resolved.url
+                address = resolved
             }
             s.appId = newId
             s.appKey = newKey
             s.keyRejected = false
             s.configFetching = false
-            s.nextConfigFetchAt = 0
+            s.nextConfigFetchAt = Int64.min
             s.config = store.get("config:" + newId).flatMap { RemoteConfig.parse($0) }
             let saved = WallConfig.parse(text: store.get("fallback_wall:" + newId))
             s.savedFallback = (saved?.isOpenableWebPage ?? false) ? saved : nil
@@ -260,16 +272,40 @@ final class Core {
                 },
                 settings: { [weak self] in
                     let c = self?.read { $0.config } ?? RemoteConfig.builtIn
-                    return (batch: c.eventsBatch, flushSec: c.eventsFlushSec)
+                    return (batch: c.eventsBatch, flushSec: c.eventsFlushSec, maxBytes: c.eventsMaxBytes)
                 }
             )
+            OtherAppEvents.remember(store, appId: newId, appKey: newKey)
             s.started = true
         }
-        if !same { fetchConfig() }
+        if let address = address {
+            if address.refused {
+                Log.e("configure: baseUrl must start with https:// or http://. It is ignored.")
+            } else if address.custom {
+                Log.w("using a custom baseUrl (\(address.url)). Remove it from release builds.")
+            }
+        }
+        if !same {
+            // Events recorded under an app ID the app no longer uses: sent once per app start, with their own app ID and key.
+            let base = read { $0.baseUrl }
+            ioQueue.async { [weak self] in
+                guard let self = self else { return }
+                OtherAppEvents.sendOnce(
+                    self.store, current: newId,
+                    send: { json in self.transport.postJson(base + "/api/v1/events", json: json, timeoutMs: Core.eventsTimeoutMs) },
+                    settings: {
+                        let c = self.read { $0.config } ?? RemoteConfig.builtIn
+                        return (batch: c.eventsBatch, flushSec: c.eventsFlushSec, maxBytes: c.eventsMaxBytes)
+                    }
+                )
+            }
+            fetchConfig()
+        }
     }
 
     func setUserId(_ value: String?) {
         write { $0.userId = value }
+        if InputRules.userIdTooLong(value) { Log.w(InputRules.userIdAdvice) }
     }
 
     func setAdvertisingId(_ value: String?) {
@@ -337,7 +373,7 @@ final class Core {
     private func fetchConfig() {
         var go = false
         var id = "", key = "", base = ""
-        let now = nowMs()
+        let now = bootClock()
         write { s in
             guard let i = s.appId, let k = s.appKey, !s.configFetching else { return }
             s.configFetching = true
@@ -351,7 +387,7 @@ final class Core {
         ioQueue.async { [weak self] in
             guard let self = self else { return }
             let url = base + "/api/v1/config?app=" + UrlTemplate.encode(id) + "&key=" + UrlTemplate.encode(key)
-                + "&os=ios&sdk_ver=" + UrlTemplate.encode(Core.version)
+                + "&os=ios&sdk_ver=" + UrlTemplate.encode(Core.version) + "&slots=" + UrlTemplate.slotsParam
             let r = self.transport.get(url, timeoutMs: Core.configTimeoutMs)
             var lines = [(String, String)]()
             var flush: EventQueue?
@@ -359,13 +395,13 @@ final class Core {
             self.write { s in
                 // An answer for an app ID or key that was replaced in the meantime is dropped.
                 guard s.appId == id, s.appKey == key else { return }
-                let at = self.nowMs()
+                let at = self.bootClock()
                 // Next settings call: after the time the server asked for, or after a short pause when it could not be reached.
                 s.nextConfigFetchAt = at + Core.configRetryMs
-                if r.status == 404 {
+                if ServerAnswer.keyRejected(r) {
                     s.keyRejected = true
                     s.nextConfigFetchAt = at + Core.rejectedRetryMs
-                    lines.append(("e", "The app ID or app key was not accepted by the server. NEXT Offerwall Mediation is off; the default offerwall will open."))
+                    lines.append(("e", "check the app ID and app key: copy both from the portal. Until they match, the button opens your default offerwall."))
                 } else if r.status == 200, let body = r.body {
                     if let parsed = RemoteConfig.parse(body) {
                         s.config = parsed
@@ -377,16 +413,18 @@ final class Core {
                         // The newest answer decides: an app that no longer has a web offerwall must not keep opening an old one.
                         self.saveFallbackLocked(&s, id, parsed.fallbackWall)
                         lines.append(("d", "settings loaded: enabled=\(parsed.enabled), walls=\(parsed.walls.count)"))
-                        if parsed.enabled { flush = s.events }
+                        // Also when the answer turns the settings off: events recorded before that are still sent. No new ones are recorded.
+                        flush = s.events
                     } else {
-                        lines.append(("w", "settings: unreadable answer; using the last saved settings"))
+                        lines.append(("d", "settings: using the saved copy (unreadable answer)"))
                     }
                 } else {
-                    lines.append(("w", "settings: server not reachable (status \(r.status)); using the last saved settings"))
+                    lines.append(("d", "settings: using the saved copy (status \(r.status))"))
                 }
                 s.configFetching = false
                 s.configFetchCount += 1
             }
+            ServerAnswer.logRedirect(r)
             for (level, text) in lines {
                 if level == "e" { Log.e(text) } else if level == "w" { Log.w(text) } else { Log.d(text) }
             }
@@ -405,7 +443,8 @@ final class Core {
     }
 
     private func refreshConfigIfOld() {
-        let due = read { $0.started && self.nowMs() >= $0.nextConfigFetchAt }
+        let now = bootClock()
+        let due = read { $0.started && now >= $0.nextConfigFetchAt }
         if due { fetchConfig() }
     }
 
@@ -416,7 +455,7 @@ final class Core {
     func show(from host: AnyObject, placement: String?, defaultWall: String? = nil) throws {
         if !onMain {
             main.async { [weak self] in
-                do { try self?.show(from: host, placement: placement, defaultWall: defaultWall) } catch { Log.e("show: the app's own offerwall open call failed", error) }
+                do { try self?.show(from: host, placement: placement, defaultWall: defaultWall) } catch { Log.e("the open call your app registered threw an error", error) }
             }
             return
         }
@@ -434,7 +473,7 @@ final class Core {
         openAttempted = false
         do {
             if !s.started {
-                Log.w("show: configure was not called. Opening the default offerwall.")
+                Log.w("show: call configure once before show. Opening your default offerwall.")
                 try openDefault(host, cfg, nil, tapDefault)
                 return
             }
@@ -445,6 +484,7 @@ final class Core {
             }
             refreshConfigIfOld()
             let place = (placement ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            if !InputRules.placementOk(place) { Log.w(InputRules.placementAdvice(place)) }
             if let own = tapDefault {
                 event(nil, "tap", nil, ["placement": place, "placement_default": own])
             } else {
@@ -456,7 +496,7 @@ final class Core {
                 return
             }
             guard let uid = s.userId, !uid.isEmpty else {
-                Log.e("show: setUserId was not called. Opening the default offerwall.")
+                Log.e("show: call setUserId before show. Opening your default offerwall.")
                 try fallback(host, cfg, "user_id_missing", nil, nil, nil, tapDefault)
                 return
             }
@@ -464,8 +504,8 @@ final class Core {
             if ad.status == .missing || ad.status == .invalid {
                 let missing = ad.status == .missing
                 Log.e(missing
-                    ? "show: setAdvertisingId was not called. Opening the default offerwall."
-                    : "show: the advertising ID is not a valid ID (expected the form xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx). Opening the default offerwall.")
+                    ? "show: call setAdvertisingId before show. Opening your default offerwall."
+                    : "show: pass the advertising ID as the system gives it (xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx). Opening your default offerwall.")
                 try fallback(host, cfg, missing ? "ad_id_required" : "ad_id_invalid", nil, nil, nil, tapDefault)
                 return
             }
@@ -487,7 +527,7 @@ final class Core {
         } catch let f as OpenerFailure {
             throw f.original
         } catch {
-            Log.e("show: unexpected error", error)
+            Log.d("show: unexpected error (\(error))")
             clearPending()
             if !openAttempted { try openDefaultRethrowing(host, cfg, tapDefault) }
         }
@@ -516,7 +556,8 @@ final class Core {
         if ad.status == .ok, let hash = ad.hash { u += "&" + Core.adParam + "=" + hash } else { u += "&" + Core.adLimitedParam + "=1" }
         // Always sent, also when empty: the server then never picks an offerwall this app cannot open.
         u += "&sdk_walls=" + (Array(s.sdkWalls.keys) + Array(s.layerWalls.keys)).sorted().map { UrlTemplate.encode($0) }.joined(separator: ",")
-        return u
+        // Last: the advertising ID placeholders this version can fill (UrlTemplate.adSlots).
+        return u + "&slots=" + UrlTemplate.slotsParam
     }
 
     private func clearPending() {
@@ -543,10 +584,11 @@ final class Core {
             return
         }
         guarded(host, p.config, p.tapDefault) {
+            ServerAnswer.logRedirect(r)
             let d = Decision.from(r)
             if d.keyRejected {
                 self.write { $0.keyRejected = true }
-                Log.e("The app ID or app key was not accepted by the server. NEXT Offerwall Mediation is off; the default offerwall will open.")
+                Log.e("check the app ID and app key: copy both from the portal. Until they match, the button opens your default offerwall.")
                 try self.fallback(host, p.config, "key_rejected", nil, nil, nil, p.tapDefault)
                 return
             }
@@ -563,7 +605,7 @@ final class Core {
                 } else if let opener = self.read({ $0.layerWalls[wall] }) {
                     self.openLayer(host, p.config, wall, id, opener, false, nil, p.tapDefault)
                 } else {
-                    Log.w("decide: \"\(wall)\" is not registered on this device (registerSdkWall). Opening the default offerwall.")
+                    Log.w("show: add registerSdkWall(\"\(wall)\") so that \"\(wall)\" can open. Opening your default offerwall.")
                     try self.fallback(host, p.config, "not_registered", id, wall, nil, p.tapDefault)
                 }
             } else if d.type == RemoteConfig.typeWebview {
@@ -587,14 +629,14 @@ final class Core {
         do {
             try block()
         } catch let f as OpenerFailure {
-            Log.e("the app's own offerwall open call failed after the server was asked; nothing was opened", f.original)
+            Log.e("the open call your app registered threw an error", f.original)
         } catch {
-            Log.e("unexpected error; opening the default offerwall", error)
+            Log.d("unexpected error; opening the default offerwall (\(error))")
             if !openAttempted {
                 do {
                     try openDefault(host, cfg, nil, tapDefault)
                 } catch let f as OpenerFailure {
-                    Log.e("the app's own offerwall open call failed after the server was asked; nothing was opened", f.original)
+                    Log.e("the open call your app registered threw an error", f.original)
                 } catch {
                     Log.e("the default offerwall could not be opened", error)
                 }
@@ -679,7 +721,7 @@ final class Core {
 
     private func openDefault(_ host: AnyObject, _ cfg: RemoteConfig, _ answer: Decision?, _ tapDefault: String?) throws {
         if let own = tapDefault, tapDefaultWall(own, answer) == nil {
-            Log.w("show: defaultWall \"\(own)\" cannot be opened on this device (no open call is registered under that name, and the server gave no web address for it). Opening the app's default offerwall instead.")
+            Log.w("show: \"\(own)\" has no open call and no web view address on this device yet. Add registerSdkWall(\"\(own)\"), or turn on \"\(own)\" as a web view offerwall in the portal. Opening your default offerwall.")
         }
         guard let def = resolveDefault(cfg, answer, tapDefault) else {
             Log.e("No default offerwall to open. Register the offerwall your button opens today: registerSdkWall(name, isDefault: true) { ... }")
@@ -712,7 +754,7 @@ final class Core {
             event(decisionId, "open_failed", wall, ["error": String(describing: type(of: error))])
             if isDefault { throw OpenerFailure(original: error) }
             if case .sdk(let name, _)? = resolveDefault(cfg, nil, tapDefault), name == wall { throw OpenerFailure(original: error) }
-            Log.w("the open call of \"\(wall)\" failed (\(error)). Opening the default offerwall.")
+            Log.w("the open call of \"\(wall)\" threw an error (\(error)). Opening your default offerwall.")
             try fallback(host, cfg, "open_failed", decisionId, wall, nil, tapDefault)
         }
     }
@@ -756,7 +798,7 @@ final class Core {
         runOnMain {
             guard let a = self.awaitingAck, a.id == requestId else {
                 if let wall = self.forgetEnded(requestId) {
-                    Log.w("the open call of \"\(wall)\" answered after the wait for it had ended; nothing more is opened")
+                    Log.d("the open call of \"\(wall)\" answered after the wait for it had ended; nothing more is opened")
                 }
                 return
             }
@@ -797,7 +839,7 @@ final class Core {
         let how = timedOut ? "did not answer in time" : "failed (\(error))"
         guard let host = a.host, inFront else {
             // Another screen is in front: most likely the offerwall did open and only its answer is missing. Nothing is put on top of it.
-            Log.w("the open call of \"\(a.wall)\" \(how) while the screen that asked is not in front; nothing more opens (in front: \(platform.frontName()))")
+            Log.d("the open call of \"\(a.wall)\" \(how) while the screen that asked is not in front; nothing more opens (in front: \(platform.frontName()))")
             return
         }
         let reason = timedOut ? "open_ack_timeout" : "open_failed"
@@ -805,18 +847,20 @@ final class Core {
             var wasTheDefault = a.isDefault
             if case .layer(let name, _)? = resolveDefault(a.config, a.answer, a.tapDefault), name == a.wall { wasTheDefault = true }
             if !wasTheDefault {
-                Log.w("the open call of \"\(a.wall)\" \(how). Opening the default offerwall.")
+                Log.w(timedOut
+                    ? "finish the open call of \"\(a.wall)\" within \(LogText.withinSeconds(a.config.openAckTimeoutMs)). Opening your default offerwall."
+                    : "the open call of \"\(a.wall)\" threw an error (\(error)). Opening your default offerwall.")
                 try fallback(host, a.config, reason, a.decisionId, a.wall, a.answer, a.tapDefault)
                 return
             }
             // The default offerwall itself could not be opened by the app's code: next in the order is a web offerwall given by the server.
             let s = read { $0 }
             if let web = a.answer?.webDefault() ?? s.savedFallback, web.isOpenableWebPage {
-                Log.w("the app's default offerwall \"\(a.wall)\" \(how). Opening the web offerwall the server gave.")
+                Log.w(LogText.defaultOpenCallAdvice(a.wall, timedOut, error, a.config.openAckTimeoutMs) + " Opening a web offerwall.")
                 event(nil, "fallback", a.wall, ["reason": reason])
                 try openWebview(host, a.config, web.wall, nil, web.urlTemplate ?? "", web, s.userId ?? "", AdId.parse(s.advertisingId), true, a.tapDefault)
             } else {
-                Log.e("the app's default offerwall \"\(a.wall)\" \(how) and there is no other offerwall to open")
+                Log.e(LogText.defaultOpenCallAdvice(a.wall, timedOut, error, a.config.openAckTimeoutMs) + " Turn on at least one web view offerwall in the portal, too.")
             }
         }
     }
@@ -940,7 +984,7 @@ final class Core {
     func flushEvents() { read { $0.events }?.flush() }
 
     /// For tests: the next tap asks for the settings again, as it does when the waiting time is over.
-    func makeSettingsDueForTests() { write { $0.nextConfigFetchAt = 0 } }
+    func makeSettingsDueForTests() { write { $0.nextConfigFetchAt = Int64.min } }
 
     func pendingEvents() -> Int { read { $0.events }?.size() ?? 0 }
 }

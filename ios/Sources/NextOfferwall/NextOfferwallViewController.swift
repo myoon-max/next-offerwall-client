@@ -80,10 +80,7 @@ final class NextOfferwallViewController: UIViewController, WKNavigationDelegate,
         backButton.addTarget(self, action: #selector(backTapped), for: .touchUpInside)
         bar.addSubview(backButton)
 
-        let configuration = WKWebViewConfiguration()
-        // Cookies and the page's own storage stay between openings.
-        configuration.websiteDataStore = WKWebsiteDataStore.default()
-        let web = WKWebView(frame: .zero, configuration: configuration)
+        let web = WKWebView(frame: .zero, configuration: NextOfferwallViewController.webConfiguration())
         web.translatesAutoresizingMaskIntoConstraints = false
         web.navigationDelegate = self
         web.uiDelegate = self
@@ -160,10 +157,21 @@ final class NextOfferwallViewController: UIViewController, WKNavigationDelegate,
         return url.scheme?.lowercased() == "about"
     }
 
+    /// The settings of the web view of an offerwall page.
+    static func webConfiguration() -> WKWebViewConfiguration {
+        let configuration = WKWebViewConfiguration()
+        // Cookies and the page's own storage stay between openings.
+        configuration.websiteDataStore = WKWebsiteDataStore.default()
+        // Offerwall pages are made for phones. On an iPad a web view asks for the desktop page by default and presents
+        // itself as a Mac; the mobile page is asked for instead. On an iPhone this is what a web view does anyway.
+        configuration.defaultWebpagePreferences.preferredContentMode = .mobile
+        return configuration
+    }
+
     private func failIfNothingIsLoading() {
         guard let web = webView, !closeHandled, !firstLoadDone, !firstLoadFailed, !stoppedALinkOurselves else { return }
         if !web.isLoading && showsEmptyPage(web) {
-            Log.w("the first page did not start to load; the default offerwall opens instead")
+            Log.d("the first page did not start to load; the default offerwall opens instead")
             fail("load_error")
         }
     }
@@ -334,7 +342,7 @@ final class NextOfferwallViewController: UIViewController, WKNavigationDelegate,
         if firstLoadFailed || firstLoadDone { return }
         // "Finished" with the empty page instead of the address that was asked for: WebKit refused the address.
         if !stoppedALinkOurselves && showsEmptyPage(webView) {
-            Log.w("the first page ended as an empty page; the default offerwall opens instead")
+            Log.d("the first page ended as an empty page; the default offerwall opens instead")
             fail("load_error")
             return
         }

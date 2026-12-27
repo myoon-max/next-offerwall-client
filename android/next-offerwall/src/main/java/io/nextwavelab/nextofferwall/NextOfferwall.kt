@@ -20,7 +20,7 @@ fun interface DecisionTagger {
 
 /** Optional settings for [NextOfferwall.init]. */
 class NextOfferwallOptions @JvmOverloads constructor(
-    /** Server address. Change it only for tests against a local mock server. */
+    /** Server address. Change it only for tests against a local mock server. Leave it out of release builds. */
     val baseUrl: String = NextOfferwall.DEFAULT_BASE_URL,
     /** Prints detailed log lines with the tag "NextOfferwall". */
     val debugLogging: Boolean = false
@@ -31,7 +31,7 @@ class NextOfferwallOptions @JvmOverloads constructor(
  *
  * It asks the server which offerwall to open for this tap and opens it:
  * a web page offerwall in its own full-screen screen, or an offerwall you already
- * integrated, through the open call you registered. If anything fails, your default offerwall opens.
+ * integrated, through the open call you registered. When none is chosen, your default offerwall opens.
  *
  * ```
  * NextOfferwall.init(context, appId = "YOUR_APP_ID", appKey = "YOUR_APP_KEY")
@@ -42,8 +42,8 @@ class NextOfferwallOptions @JvmOverloads constructor(
  * ```
  */
 object NextOfferwall {
-    const val VERSION = "1.0.0"
-    const val DEFAULT_BASE_URL = "https://next-offerwall.vercel.app"
+    const val VERSION = "1.0.1"
+    const val DEFAULT_BASE_URL = "https://nextofferwall.com"
 
     /** Call once when the app starts. Loads the remote settings in the background. */
     @JvmStatic
@@ -88,7 +88,7 @@ object NextOfferwall {
     }
 
     /**
-     * Call from your offerwall button. Opens the decided offerwall, or your default offerwall if no decision arrives in time.
+     * Call from your offerwall button. Opens the chosen offerwall, or your default offerwall when none is chosen.
      * Taps made while a decision is on its way are ignored.
      *
      * If your own open call throws:

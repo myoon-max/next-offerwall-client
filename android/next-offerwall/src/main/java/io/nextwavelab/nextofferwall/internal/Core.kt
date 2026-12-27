@@ -5,6 +5,7 @@ import android.app.Application
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -38,8 +39,6 @@ internal object Core {
     private const val EVENTS_TIMEOUT_MS = 15_000
     private const val SDK_SCREEN_WINDOW_MS = 30_000L
     private const val AFTER_WEBVIEW_WINDOW_MS = 5_000L
-    private const val AD_PARAM = "gaid_hash"
-    private const val AD_LIMITED_PARAM = "ad_limited"
     private val WALL_NAME = Regex("^[a-z0-9_-]{2,32}$")
 
     private val main = Handler(Looper.getMainLooper())
@@ -49,7 +48,7 @@ internal object Core {
     @Volatile private var app: Application? = null
     @Volatile private var appId: String? = null
     @Volatile private var appKey: String? = null
-    @Volatile private var baseUrl: String = NextOfferwall.DEFAULT_BASE_URL
+    @Volatile private var baseUrl: String = BaseUrl.builtIn(Build.VERSION.SDK_INT)
     @Volatile private var userId: String? = null
     @Volatile private var advertisingId: String? = null
     @Volatile private var config: RemoteConfig? = null
@@ -58,7 +57,8 @@ internal object Core {
      * Saved on the device; opened when there is no mediation and the app registered no default offerwall of its own.
      */
     @Volatile private var savedFallback: WallConfig? = null
-    @Volatile private var nextConfigFetchAt: Long = 0L
+    /** When the settings are asked for again: on the time since the device started (sleep included), not on the clock the user can set. */
+    private val nextConfigFetch = NextCheck { SystemClock.elapsedRealtime() }
     @Volatile private var configFetching = false
     @Volatile private var keyRejected = false
     @Volatile private var generation = 0
@@ -130,20 +130,31 @@ internal object Core {
     fun init(context: Context, id: String, key: String, options: NextOfferwallOptions?) {
         val application = context.applicationContext as? Application
         if (application == null) {
-            Log.e("init: no application context. The default offerwall will open.")
+            Log.e("init: pass an application context")
             return
         }
         val newId = id.trim()
         val newKey = key.trim()
         if (newId.isEmpty() || newKey.isEmpty()) {
-            Log.e("init: appId and appKey are required. The default offerwall will open.")
+            Log.e("init: appId and appKey are required. Copy both from the portal.")
             return
         }
         synchronized(this) {
             if (app != null && appId == newId && appKey == newKey) return
+            if (app != null) {
+                // init again with another app ID or key in the same run: what is on its way for the old one must not
+                // reach the new one (the old events queue stops sending, an old settings answer is dropped), and the
+                // settings of the new one are asked for at once.
+                generation++
+                configFetching = false
+                nextConfigFetch.atOnce()
+            }
             if (options != null) {
-                baseUrl = options.baseUrl.trim().trimEnd('/')
                 Log.verbose = options.debugLogging
+                val address = BaseUrl.resolve(options.baseUrl, Build.VERSION.SDK_INT)
+                baseUrl = address.url
+                if (address.refused) Log.e("init: baseUrl must start with https:// or http://. It is ignored.")
+                else if (address.custom) Log.w("using a custom baseUrl (${address.url}). Remove it from release builds.")
             }
             appId = newId
             appKey = newKey
@@ -161,9 +172,25 @@ internal object Core {
                 // events sent with the key from before a key change; for a key it does not know it answers 404, and the
                 // queue then keeps them and stops sending until the next start).
                 { val a = appId; val k = appKey; if (gen == generation && a != null && k != null) Pair(a, k) else null },
-                { val c = config ?: RemoteConfig.BUILT_IN; Pair(c.eventsBatch, c.eventsFlushSec) }
+                { val c = config ?: RemoteConfig.BUILT_IN; QueueSettings(c.eventsBatch, c.eventsFlushSec, c.eventsMaxBytes) }
             )
             app = application
+            OtherAppEvents.remember(s, newId, newKey)
+            val address = baseUrl
+            // Events recorded under an app ID the app no longer uses: sent once per app start, with their own app ID and key.
+            try {
+                ioExecutor.execute {
+                    try {
+                        OtherAppEvents.sendOnce(s, newId, { json -> transport.postJson("$address/api/v1/events", json, EVENTS_TIMEOUT_MS) }) {
+                            val c = config ?: RemoteConfig.BUILT_IN
+                            QueueSettings(c.eventsBatch, c.eventsFlushSec, c.eventsMaxBytes)
+                        }
+                    } catch (t: Throwable) {
+                        Log.d("events of another app ID: not sent ($t)")
+                    }
+                }
+            } catch (_: Throwable) {
+            }
         }
         runOnMain {
             if (!lifecycleRegistered) {
@@ -176,6 +203,7 @@ internal object Core {
 
     fun setUserId(value: String?) {
         userId = value
+        if (InputRules.userIdTooLong(value)) Log.w(InputRules.USER_ID_ADVICE)
     }
 
     fun setAdvertisingId(value: String?) {
@@ -234,27 +262,25 @@ internal object Core {
         synchronized(this) {
             if (configFetching) return
             configFetching = true
-            nextConfigFetchAt = System.currentTimeMillis() + CONFIG_RETRY_MS
+            nextConfigFetch.inMs(CONFIG_RETRY_MS)
         }
         val gen = generation
         ioExecutor.execute {
             try {
-                val url = "$baseUrl/api/v1/config?app=${UrlTemplate.encode(id)}&key=${UrlTemplate.encode(key)}" +
-                    "&os=android&sdk_ver=${UrlTemplate.encode(NextOfferwall.VERSION)}"
-                val r = transport.get(url, CONFIG_TIMEOUT_MS)
+                val r = transport.get(Requests.configUrl(baseUrl, id, key), CONFIG_TIMEOUT_MS)
                 if (gen != generation) return@execute
                 val body = r.body
                 // Next settings call: after the time the server asked for, or after a short pause when it could not be reached.
-                nextConfigFetchAt = System.currentTimeMillis() + CONFIG_RETRY_MS
-                if (r.status == 404) {
+                nextConfigFetch.inMs(CONFIG_RETRY_MS)
+                if (ServerAnswer.keyRejected(r)) {
                     keyRejected = true
-                    nextConfigFetchAt = System.currentTimeMillis() + REJECTED_RETRY_MS
-                    Log.e("The app ID or app key was not accepted by the server. NEXT Offerwall Mediation is off; the default offerwall will open.")
+                    nextConfigFetch.inMs(REJECTED_RETRY_MS)
+                    Log.e("check the app ID and app key: copy both from the portal. Until they match, the button opens your default offerwall.")
                 } else if (r.status == 200 && body != null) {
                     val parsed = try { RemoteConfig.parse(body) } catch (_: Throwable) { null }
                     if (parsed != null) {
                         config = parsed
-                        nextConfigFetchAt = System.currentTimeMillis() + parsed.configTtlSec * 1000L
+                        nextConfigFetch.inMs(parsed.configTtlSec * 1000L)
                         // The key was refused and is accepted again (for example after a server release that answered
                         // 404 for a while): events that got a 404 in between may be sent again now, not only after the
                         // next start. Nothing else lifts that pause.
@@ -265,15 +291,18 @@ internal object Core {
                         // The newest answer decides: an app that no longer has a web offerwall must not keep opening an old one.
                         saveFallback(id, parsed.fallbackWall)
                         Log.d("settings loaded: enabled=${parsed.enabled}, walls=${parsed.walls.size}")
-                        if (parsed.enabled) events?.flush()
+                        // Also when the answer turns the settings off: events recorded before that are still sent. No new ones are recorded.
+                        events?.flush()
                     } else {
-                        Log.w("settings: unreadable answer; using the last saved settings")
+                        Log.d("settings: using the saved copy (unreadable answer)")
                     }
                 } else {
-                    Log.w("settings: server not reachable (status ${r.status}); using the last saved settings")
+                    // Also a 404 that is not the server's own "unknown app or key" answer: asked again after the short pause.
+                    ServerAnswer.logRedirect(r)
+                    Log.d("settings: using the saved copy (status ${r.status})")
                 }
             } catch (t: Throwable) {
-                Log.e("settings: unexpected error; using the last saved settings", t)
+                Log.d("settings: using the saved copy ($t)")
             } finally {
                 if (gen == generation) {
                     configFetching = false
@@ -288,7 +317,7 @@ internal object Core {
         try {
             if (wall == null) store?.remove("fallback_wall:$id") else store?.put("fallback_wall:$id", wall.toJson())
         } catch (t: Throwable) {
-            Log.w("the web offerwall for later could not be saved: $t")
+            Log.d("the web offerwall for later could not be saved: $t")
         }
     }
 
@@ -296,7 +325,7 @@ internal object Core {
     private fun registeredNames(): String = (sdkWalls.keys + layerWalls.keys).sorted().joinToString(",") { UrlTemplate.encode(it) }
 
     private fun refreshConfigIfOld() {
-        if (app != null && System.currentTimeMillis() >= nextConfigFetchAt) fetchConfig()
+        if (app != null && nextConfigFetch.due()) fetchConfig()
     }
 
     // ------------------------------------------------------------------ show
@@ -320,7 +349,7 @@ internal object Core {
         try {
             resumed = WeakReference(activity)
             if (app == null) {
-                Log.w("show: init was not called. Opening the default offerwall.")
+                Log.w("show: call init once before show. Opening your default offerwall.")
                 openDefault(activity, cfg, null, tapDefault)
                 return
             }
@@ -334,6 +363,7 @@ internal object Core {
             val rejected = keyRejected
             refreshConfigIfOld()
             val place = (placement ?: "").trim()
+            if (!InputRules.placementOk(place)) Log.w(InputRules.placementAdvice(place))
             event(null, "tap", null, if (tapDefault == null) mapOf("placement" to place) else mapOf("placement" to place, "placement_default" to tapDefault))
             if (rejected) {
                 // The server did not accept the app ID or app key. No decision is asked for; the default offerwall
@@ -343,7 +373,7 @@ internal object Core {
             }
             val uid = userId
             if (uid.isNullOrEmpty()) {
-                Log.e("show: setUserId was not called. Opening the default offerwall.")
+                Log.e("show: call setUserId before show. Opening your default offerwall.")
                 fallback(activity, cfg, "user_id_missing", null, null, null, tapDefault)
                 return
             }
@@ -351,8 +381,8 @@ internal object Core {
             if (ad.status == AdId.Status.MISSING || ad.status == AdId.Status.INVALID) {
                 val missing = ad.status == AdId.Status.MISSING
                 Log.e(
-                    if (missing) "show: setAdvertisingId was not called. Opening the default offerwall."
-                    else "show: the advertising ID is not a valid ID (expected the form xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx). Opening the default offerwall."
+                    if (missing) "show: call setAdvertisingId before show. Opening your default offerwall."
+                    else "show: pass the advertising ID as the system gives it (xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx). Opening your default offerwall."
                 )
                 fallback(activity, cfg, if (missing) "ad_id_required" else "ad_id_invalid", null, null, null, tapDefault)
                 return
@@ -372,7 +402,7 @@ internal object Core {
         } catch (f: OpenerFailure) {
             throw f.original
         } catch (t: Throwable) {
-            Log.e("show: unexpected error", t)
+            Log.d("show: unexpected error ($t)")
             clearPending()
             if (!openAttempted) openDefaultRethrowing(activity, cfg, tapDefault)
         }
@@ -392,20 +422,8 @@ internal object Core {
         return name
     }
 
-    private fun decideUrl(placement: String, uid: String, ad: AdId.Parsed, tapDefault: String?): String {
-        val sb = StringBuilder(baseUrl).append("/api/v1/decide?app=").append(UrlTemplate.encode(appId ?: ""))
-            .append("&key=").append(UrlTemplate.encode(appKey ?: ""))
-        if (placement.isNotEmpty()) sb.append("&placement=").append(UrlTemplate.encode(placement))
-        // The offerwall this button opened before the integration. The server answers with it when it does not decide.
-        if (tapDefault != null) sb.append("&placement_default=").append(UrlTemplate.encode(tapDefault))
-        sb.append("&user_id=").append(UrlTemplate.encode(uid))
-            .append("&os=android&sdk_ver=").append(UrlTemplate.encode(NextOfferwall.VERSION))
-        if (ad.status == AdId.Status.OK) sb.append('&').append(AD_PARAM).append('=').append(ad.hash)
-        else sb.append('&').append(AD_LIMITED_PARAM).append("=1")
-        // Always sent, also when empty: the server then never picks an offerwall this app cannot open.
-        sb.append("&sdk_walls=").append(registeredNames())
-        return sb.toString()
-    }
+    private fun decideUrl(placement: String, uid: String, ad: AdId.Parsed, tapDefault: String?): String =
+        Requests.decideUrl(baseUrl, appId ?: "", appKey ?: "", placement, tapDefault, uid, ad, registeredNames())
 
     private fun clearPending() {
         val p = pending ?: return
@@ -441,10 +459,11 @@ internal object Core {
             return
         }
         guarded(activity, p.config, p.tapDefault) {
+            ServerAnswer.logRedirect(r)
             val d = Decision.from(r)
             if (d.keyRejected) {
                 keyRejected = true
-                Log.e("The app ID or app key was not accepted by the server. NEXT Offerwall Mediation is off; the default offerwall will open.")
+                Log.e("check the app ID and app key: copy both from the portal. Until they match, the button opens your default offerwall.")
                 fallback(activity, p.config, "key_rejected", null, null, null, p.tapDefault)
                 return@guarded
             }
@@ -467,7 +486,7 @@ internal object Core {
                     } else if (layerOpener != null) {
                         openLayer(activity, p.config, wall, id, layerOpener, false, null, p.tapDefault)
                     } else {
-                        Log.w("decide: \"$wall\" is not registered on this device (registerSdkWall). Opening the default offerwall.")
+                        Log.w("show: add registerSdkWall(\"$wall\") so that \"$wall\" can open. Opening your default offerwall.")
                         fallback(activity, p.config, "not_registered", id, wall, null, p.tapDefault)
                     }
                 }
@@ -492,14 +511,14 @@ internal object Core {
         try {
             block()
         } catch (f: OpenerFailure) {
-            Log.e("the app's own offerwall open call failed after the server was asked; nothing was opened", f.original)
+            Log.e("the open call your app registered threw an error; see the stack trace", f.original)
         } catch (t: Throwable) {
-            Log.e("unexpected error; opening the default offerwall", t)
+            Log.d("unexpected error; opening the default offerwall ($t)")
             if (!openAttempted) {
                 try {
                     openDefault(activity, cfg, null, tapDefault)
                 } catch (f: OpenerFailure) {
-                    Log.e("the app's own offerwall open call failed after the server was asked; nothing was opened", f.original)
+                    Log.e("the open call your app registered threw an error; see the stack trace", f.original)
                 } catch (t2: Throwable) {
                     Log.e("the default offerwall could not be opened", t2)
                 }
@@ -587,7 +606,7 @@ internal object Core {
 
     private fun openDefault(activity: Activity, cfg: RemoteConfig, answer: Decision?, tapDefault: String?) {
         if (tapDefault != null && tapDefaultWall(tapDefault, answer) == null) {
-            Log.w("show: defaultWall \"$tapDefault\" cannot be opened on this device (no open call is registered under that name, and the server gave no web address for it). Opening the app's default offerwall instead.")
+            Log.w("show: \"$tapDefault\" has no open call and no web view address on this device yet. Add registerSdkWall(\"$tapDefault\"), or turn on \"$tapDefault\" as a web view offerwall in the portal. Opening your default offerwall.")
         }
         when (val def = resolveDefault(cfg, answer, tapDefault)) {
             null -> {
@@ -622,7 +641,7 @@ internal object Core {
             if (isDefault) throw OpenerFailure(t)
             val def = resolveDefault(cfg, null, tapDefault)
             if (def is DefaultWall.Sdk && def.wall == wall) throw OpenerFailure(t)
-            Log.w("the open call of \"$wall\" failed ($t). Opening the default offerwall.")
+            Log.w("the open call of \"$wall\" threw an error ($t). Opening your default offerwall.")
             fallback(activity, cfg, "open_failed", decisionId, wall, null, tapDefault)
         }
     }
@@ -666,7 +685,7 @@ internal object Core {
         val a = awaitingAck
         if (a == null || a.id != requestId) {
             endedAcks.remove(requestId)?.let {
-                Log.w("the open call of \"$it\" answered after the wait for it had ended; nothing more is opened")
+                Log.d("the open call of \"$it\" answered after the wait for it had ended; nothing more is opened")
             }
             return@runOnMain
         }
@@ -704,7 +723,7 @@ internal object Core {
         event(a.decisionId, "open_failed", a.wall, mapOf("error" to error, "in_front" to if (inFront) null else false))
         if (activity == null || !inFront) {
             // Another screen is in front: most likely the offerwall did open and only its answer is missing. Nothing is put on top of it.
-            Log.w("the open call of \"${a.wall}\" ${if (timedOut) "did not answer in time" else "failed"} while the screen that asked is not in front; nothing more opens (in front: ${inFront()})")
+            Log.d("the open call of \"${a.wall}\" ${if (timedOut) "did not answer in time" else "failed"} while the screen that asked is not in front; nothing more opens (in front: ${inFront()})")
             return
         }
         val reason = if (timedOut) "open_ack_timeout" else "open_failed"
@@ -712,20 +731,23 @@ internal object Core {
             val def = resolveDefault(a.config, a.answer, a.tapDefault)
             val wasTheDefault = a.isDefault || (def is DefaultWall.Layer && def.wall == a.wall)
             if (!wasTheDefault) {
-                Log.w("the open call of \"${a.wall}\" ${if (timedOut) "did not answer in time" else "failed ($error)"}. Opening the default offerwall.")
+                Log.w(
+                    if (timedOut) "finish the open call of \"${a.wall}\" within ${LogText.withinSeconds(a.config.openAckTimeoutMs)}. Opening your default offerwall."
+                    else "the open call of \"${a.wall}\" threw an error ($error). Opening your default offerwall."
+                )
                 fallback(activity, a.config, reason, a.decisionId, a.wall, a.answer, a.tapDefault)
             } else {
                 // The default offerwall itself could not be opened by the app's code: next in the order is a web offerwall given by the server.
                 val web = a.answer?.webDefault() ?: savedFallback
                 if (web != null && web.isOpenableWebPage) {
-                    Log.w("the app's default offerwall \"${a.wall}\" ${if (timedOut) "did not answer in time" else "failed ($error)"}. Opening the web offerwall the server gave.")
+                    Log.w("${LogText.defaultOpenCallAdvice(a.wall, timedOut, error, a.config.openAckTimeoutMs)} Opening a web offerwall.")
                     event(null, "fallback", a.wall, mapOf("reason" to reason))
                     openWebview(
                         activity, a.config, web.wall, null, web.urlTemplate ?: "", web,
                         userId ?: "", AdId.parse(advertisingId), true, a.tapDefault
                     )
                 } else {
-                    Log.e("the app's default offerwall \"${a.wall}\" ${if (timedOut) "did not answer in time" else "failed ($error)"} and there is no other offerwall to open")
+                    Log.e("${LogText.defaultOpenCallAdvice(a.wall, timedOut, error, a.config.openAckTimeoutMs)} Turn on at least one web view offerwall in the portal, too.")
                 }
             }
         }
@@ -813,7 +835,7 @@ internal object Core {
                     sdkScreensShown.firstOrNull { it.activity == null && it.screenClass == name }?.activity = WeakReference(activity)
                 }
             } catch (t: Throwable) {
-                Log.e("lifecycle error", t)
+                Log.d("lifecycle error ($t)")
             }
             // A web offerwall whose first page failed has just closed: open the default offerwall on the host screen.
             val a = afterWebview ?: return
@@ -854,16 +876,16 @@ internal object Core {
                     }
                 }
             } catch (t: Throwable) {
-                Log.e("lifecycle error", t)
+                Log.d("lifecycle error ($t)")
             }
         }
     }
 
     private fun runOnMain(block: () -> Unit) {
         if (Looper.myLooper() == Looper.getMainLooper()) {
-            try { block() } catch (t: Throwable) { Log.e("unexpected error", t) }
+            try { block() } catch (t: Throwable) { Log.d("unexpected error ($t)") }
         } else {
-            main.post { try { block() } catch (t: Throwable) { Log.e("unexpected error", t) } }
+            main.post { try { block() } catch (t: Throwable) { Log.d("unexpected error ($t)") } }
         }
     }
 
@@ -892,9 +914,9 @@ internal object Core {
         }
         synchronized(this) {
             app = null; appId = null; appKey = null; userId = null; advertisingId = null
-            config = null; savedFallback = null; nextConfigFetchAt = 0L; configFetching = false; keyRejected = false
+            config = null; savedFallback = null; nextConfigFetch.atOnce(); configFetching = false; keyRejected = false
             events = null; localDefault = null; configFetchCount = 0
-            baseUrl = NextOfferwall.DEFAULT_BASE_URL
+            baseUrl = BaseUrl.builtIn(Build.VERSION.SDK_INT)
             sdkWalls.clear(); layerWalls.clear(); layerTags.clear(); layerCancelListener = null; taggers.clear()
             synchronized(trace) { trace.clear() }
             if (clearStorage) PrefsStore(context).clear()
@@ -904,7 +926,7 @@ internal object Core {
 
     /** The settings are asked for again at the next tap, as if the wait until the next settings call were over. */
     fun makeSettingsDueForTests() {
-        nextConfigFetchAt = 0L
+        nextConfigFetch.atOnce()
     }
 
     fun stateName(): String = when {

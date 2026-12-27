@@ -91,7 +91,7 @@ public final class NextOfferwallLayer: NSObject {
     @objc public static func show(placement: String?, defaultWall: String?) {
         let work = {
             guard let screen = frontViewController() else {
-                Log.e("show: no screen of this app is in front; nothing was opened")
+                Log.e("show: call it while a screen of your app is in front")
                 return
             }
             show(from: screen, placement: placement, defaultWall: defaultWall)
@@ -108,7 +108,7 @@ public final class NextOfferwallLayer: NSObject {
         do {
             try NextOfferwall.core.show(from: viewController, placement: place, defaultWall: defaultWall)
         } catch {
-            Log.e("show: the app's own offerwall open call failed; nothing was opened", error)
+            Log.e("the open call your app registered threw an error", error)
         }
     }
 

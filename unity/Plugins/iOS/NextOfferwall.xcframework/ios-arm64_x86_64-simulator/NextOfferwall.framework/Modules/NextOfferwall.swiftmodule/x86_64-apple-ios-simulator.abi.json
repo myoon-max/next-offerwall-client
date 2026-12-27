@@ -27,6 +27,13 @@
       },
       {
         "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "Import",
         "name": "Dispatch",
         "printedName": "Dispatch",
         "declKind": "Import",
@@ -48,8 +55,22 @@
       },
       {
         "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "Import",
         "name": "UIKit",
         "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
         "declKind": "Import",
         "moduleName": "NextOfferwall"
       },
@@ -1967,6 +1988,27 @@
       },
       {
         "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "NextOfferwall"
+      },
+      {
+        "kind": "Import",
         "name": "CommonCrypto",
         "printedName": "CommonCrypto",
         "declKind": "Import",
@@ -2000,112 +2042,112 @@
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Config.swift",
       "kind": "StringLiteral",
-      "offset": 3344,
+      "offset": 3519,
       "length": 5,
       "value": "\"sdk\""
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Config.swift",
       "kind": "StringLiteral",
-      "offset": 3379,
+      "offset": 3554,
       "length": 9,
       "value": "\"webview\""
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Config.swift",
       "kind": "StringLiteral",
-      "offset": 3419,
+      "offset": 3594,
       "length": 10,
       "value": "\"external\""
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Config.swift",
       "kind": "StringLiteral",
-      "offset": 3457,
+      "offset": 3632,
       "length": 8,
       "value": "\"in_app\""
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Config.swift",
       "kind": "BooleanLiteral",
-      "offset": 3613,
+      "offset": 3788,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Config.swift",
       "kind": "IntegerLiteral",
-      "offset": 3657,
+      "offset": 3832,
       "length": 4,
       "value": "1500"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Config.swift",
       "kind": "Array",
-      "offset": 3688,
+      "offset": 3863,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Config.swift",
       "kind": "IntegerLiteral",
-      "offset": 3713,
+      "offset": 3888,
       "length": 2,
       "value": "20"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Config.swift",
       "kind": "IntegerLiteral",
-      "offset": 3733,
+      "offset": 3908,
       "length": 2,
       "value": "30"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Config.swift",
       "kind": "IntegerLiteral",
-      "offset": 3751,
+      "offset": 3926,
       "length": 4,
       "value": "3600"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Config.swift",
       "kind": "IntegerLiteral",
-      "offset": 3775,
+      "offset": 3950,
       "length": 4,
       "value": "3000"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Config.swift",
       "kind": "Array",
-      "offset": 5803,
+      "offset": 6353,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Config.swift",
       "kind": "BooleanLiteral",
-      "offset": 5833,
+      "offset": 6383,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Config.swift",
       "kind": "Array",
-      "offset": 5870,
+      "offset": 6420,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Config.swift",
       "kind": "BooleanLiteral",
-      "offset": 5897,
+      "offset": 6447,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Config.swift",
       "kind": "BooleanLiteral",
-      "offset": 6501,
+      "offset": 7051,
       "length": 5,
       "value": "false"
     },
@@ -2114,201 +2156,215 @@
       "kind": "StringLiteral",
       "offset": 1920,
       "length": 7,
-      "value": "\"1.0.0\""
+      "value": "\"1.0.1\""
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Core.swift",
       "kind": "StringLiteral",
       "offset": 1960,
-      "length": 35,
-      "value": "\"https:\/\/next-offerwall.vercel.app\""
+      "length": 27,
+      "value": "\"https:\/\/nextofferwall.com\""
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Core.swift",
       "kind": "IntegerLiteral",
-      "offset": 2038,
+      "offset": 2030,
       "length": 6,
       "value": "10000"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Core.swift",
       "kind": "IntegerLiteral",
-      "offset": 2091,
+      "offset": 2083,
       "length": 6,
       "value": "60000"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Core.swift",
       "kind": "IntegerLiteral",
-      "offset": 2146,
+      "offset": 2138,
       "length": 9,
       "value": "3600000"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Core.swift",
       "kind": "IntegerLiteral",
-      "offset": 2197,
+      "offset": 2189,
       "length": 6,
       "value": "15000"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Core.swift",
       "kind": "IntegerLiteral",
-      "offset": 2257,
+      "offset": 2249,
       "length": 5,
       "value": "5000"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Core.swift",
       "kind": "StringLiteral",
-      "offset": 2296,
+      "offset": 2288,
       "length": 11,
       "value": "\"gaid_hash\""
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Core.swift",
       "kind": "StringLiteral",
-      "offset": 2348,
+      "offset": 2340,
       "length": 12,
       "value": "\"ad_limited\""
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Core.swift",
       "kind": "BooleanLiteral",
-      "offset": 2411,
-      "length": 5,
-      "value": "false"
-    },
-    {
-      "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Core.swift",
-      "kind": "IntegerLiteral",
-      "offset": 2934,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Core.swift",
-      "kind": "BooleanLiteral",
-      "offset": 2965,
+      "offset": 2403,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Core.swift",
       "kind": "BooleanLiteral",
-      "offset": 2997,
+      "offset": 3040,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Core.swift",
+      "kind": "BooleanLiteral",
+      "offset": 3072,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Core.swift",
       "kind": "IntegerLiteral",
-      "offset": 3473,
+      "offset": 3548,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Core.swift",
       "kind": "StringLiteral",
-      "offset": 5756,
+      "offset": 5831,
       "length": 33,
       "value": "\"io.nextwavelab.nextofferwall.io\""
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Core.swift",
       "kind": "StringLiteral",
-      "offset": 5871,
+      "offset": 5946,
       "length": 33,
       "value": "\"io.nextwavelab.nextofferwall.bg\""
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Core.swift",
       "kind": "BooleanLiteral",
-      "offset": 6473,
+      "offset": 6548,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Core.swift",
       "kind": "IntegerLiteral",
-      "offset": 6653,
+      "offset": 6728,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Core.swift",
       "kind": "BooleanLiteral",
-      "offset": 6929,
+      "offset": 7004,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Core.swift",
       "kind": "IntegerLiteral",
-      "offset": 7977,
+      "offset": 8613,
       "length": 9,
       "value": "1000000"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/EventQueue.swift",
       "kind": "IntegerLiteral",
-      "offset": 786,
+      "offset": 1606,
+      "length": 7,
+      "value": "262144"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/EventQueue.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1650,
       "length": 3,
       "value": "500"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/EventQueue.swift",
       "kind": "IntegerLiteral",
-      "offset": 824,
+      "offset": 1688,
       "length": 3,
       "value": "100"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/EventQueue.swift",
       "kind": "StringLiteral",
-      "offset": 866,
+      "offset": 1730,
       "length": 15,
       "value": "\"queue_dropped\""
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/EventQueue.swift",
+      "kind": "StringLiteral",
+      "offset": 1786,
+      "length": 18,
+      "value": "\"queue_dropped_by\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/EventQueue.swift",
       "kind": "IntegerLiteral",
-      "offset": 1566,
+      "offset": 2506,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/EventQueue.swift",
       "kind": "BooleanLiteral",
-      "offset": 1595,
+      "offset": 2535,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/EventQueue.swift",
       "kind": "BooleanLiteral",
-      "offset": 1629,
+      "offset": 2569,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/EventQueue.swift",
       "kind": "BooleanLiteral",
-      "offset": 1861,
+      "offset": 2801,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/EventQueue.swift",
+      "kind": "BooleanLiteral",
+      "offset": 2962,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/EventQueue.swift",
       "kind": "IntegerLiteral",
-      "offset": 2006,
+      "offset": 3107,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/EventQueue.swift",
       "kind": "BooleanLiteral",
-      "offset": 7614,
+      "offset": 3380,
       "length": 5,
       "value": "false"
     },
@@ -2325,6 +2381,27 @@
       "offset": 473,
       "length": 4,
       "value": "1024"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/InputRules.swift",
+      "kind": "IntegerLiteral",
+      "offset": 198,
+      "length": 3,
+      "value": "255"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/InputRules.swift",
+      "kind": "StringLiteral",
+      "offset": 232,
+      "length": 50,
+      "value": "\"setUserId: use a user ID of up to 255 characters\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/InputRules.swift",
+      "kind": "IntegerLiteral",
+      "offset": 314,
+      "length": 2,
+      "value": "80"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/IosPlatform.swift",
@@ -2357,28 +2434,28 @@
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/NextOfferwall.swift",
       "kind": "BooleanLiteral",
-      "offset": 423,
+      "offset": 455,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/NextOfferwall.swift",
       "kind": "BooleanLiteral",
-      "offset": 3269,
+      "offset": 3303,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/NextOfferwall.swift",
       "kind": "StringLiteral",
-      "offset": 4189,
+      "offset": 4211,
       "length": 9,
       "value": "\"default\""
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/NextOfferwall.swift",
       "kind": "StringLiteral",
-      "offset": 4943,
+      "offset": 4947,
       "length": 9,
       "value": "\"default\""
     },
@@ -2441,9 +2518,37 @@
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/NextOfferwallViewController.swift",
       "kind": "IntegerLiteral",
-      "offset": 7114,
+      "offset": 6955,
       "length": 1,
       "value": "2"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/OtherAppEvents.swift",
+      "kind": "StringLiteral",
+      "offset": 667,
+      "length": 9,
+      "value": "\"events:\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/OtherAppEvents.swift",
+      "kind": "StringLiteral",
+      "offset": 712,
+      "length": 6,
+      "value": "\":key\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/SavedEvents.swift",
+      "kind": "StringLiteral",
+      "offset": 351,
+      "length": 13,
+      "value": "\"unreadable|\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/ServerAnswer.swift",
+      "kind": "StringLiteral",
+      "offset": 183,
+      "length": 20,
+      "value": "\"unknown app or key\""
     },
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Sha256.swift",
@@ -2455,7 +2560,7 @@
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/Store.swift",
       "kind": "StringLiteral",
-      "offset": 372,
+      "offset": 561,
       "length": 30,
       "value": "\"io.nextwavelab.nextofferwall\""
     },
@@ -2483,7 +2588,21 @@
     {
       "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/UrlTemplate.swift",
       "kind": "Array",
-      "offset": 8116,
+      "offset": 5570,
+      "length": 70,
+      "value": "[\"gaid\", \"idfa\", \"ad_id\", \"ad_id_32\", \"ad_id_upper\", \"ad_id_32_upper\"]"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/UrlTemplate.swift",
+      "kind": "StringLiteral",
+      "offset": 5762,
+      "length": 3,
+      "value": "\",\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/next-offerwall-dev\/next-offerwall-dev\/ios\/Sources\/NextOfferwall\/UrlTemplate.swift",
+      "kind": "Array",
+      "offset": 8585,
       "length": 2,
       "value": "[]"
     }

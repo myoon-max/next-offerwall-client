@@ -9,8 +9,11 @@ const openCalls = new Map();
 // The same open calls by offerwall name (trimmed, lower case), for a button that names its own default offerwall.
 const openCallsByName = new Map();
 const tagCalls = new Map();
+// The same tag calls by offerwall name (trimmed, lower case), for an open made here without the Android or iOS side.
+const tagCallsByName = new Map();
 const cancelled = new Set();
 let defaultOpenCall = null;
+let defaultWallName = '';
 let lastNumber = 0;
 let listening = false;
 
@@ -33,23 +36,41 @@ function pass(name, call) {
     call();
     return true;
   } catch (error) {
-    warn(name + ' could not be passed on', error);
+    warn(name + ': check that the Android and iOS parts of this package are in the app build', error);
     return false;
   }
 }
 
 function openDefaultHere(defaultWall) {
   // The button's own default offerwall when the app registered it, otherwise the one registered with isDefault.
-  const own = defaultWall ? openCallsByName.get(defaultWall.trim().toLowerCase()) : null;
+  const ownName = defaultWall ? defaultWall.trim().toLowerCase() : '';
+  const own = ownName ? openCallsByName.get(ownName) : null;
   const open = own != null ? own : defaultOpenCall;
   if (open == null) {
     warn('no default offerwall to open. Register the offerwall your button opens today: registerSdkWall(name, { isDefault: true, open })');
     return;
   }
+  const run = () => {
+    try {
+      Promise.resolve(open()).catch((error) => warn('check the open call of your default offerwall', error));
+    } catch (error) {
+      warn('check the open call of your default offerwall', error);
+    }
+  };
+  // It opens without a decision: its tag call gets an empty string first, so that an earlier decision ID is not sent again.
+  const tag = tagCallsByName.get(own != null ? ownName : defaultWallName);
+  if (tag == null) {
+    run();
+    return;
+  }
+  const afterTag = (error) => {
+    if (error !== undefined) warn('the tag call failed', error);
+    run();
+  };
   try {
-    Promise.resolve(open()).catch((error) => warn('the default offerwall failed to open', error));
+    Promise.resolve(tag('')).then(() => afterTag(), (error) => afterTag(error == null ? 'error' : error));
   } catch (error) {
-    warn('the default offerwall failed to open', error);
+    afterTag(error == null ? 'error' : error);
   }
 }
 
@@ -120,7 +141,7 @@ export const NextOfferwall = {
       const o = options || {};
       await Native.configure(String(o.appId), String(o.appKey), o.baseUrl ? String(o.baseUrl) : '', o.debugLogging === true);
     } catch (error) {
-      warn('init could not be passed on', error);
+      warn('init: check that the Android and iOS parts of this package are in the app build', error);
     }
   },
 
@@ -141,8 +162,12 @@ export const NextOfferwall = {
       }
       const number = ++lastNumber;
       openCalls.set(number, o.open);
-      openCallsByName.set(String(wall).trim().toLowerCase(), o.open);
-      if (o.isDefault === true) defaultOpenCall = o.open;
+      const name = String(wall).trim().toLowerCase();
+      openCallsByName.set(name, o.open);
+      if (o.isDefault === true) {
+        defaultOpenCall = o.open;
+        defaultWallName = name;
+      }
       pass('registerSdkWall', () => Native.registerSdkWall(String(wall), o.isDefault === true, number));
     } catch (error) {
       warn('registerSdkWall failed', error);
@@ -154,6 +179,7 @@ export const NextOfferwall = {
       if (typeof tag !== 'function') return;
       const number = ++lastNumber;
       tagCalls.set(number, tag);
+      tagCallsByName.set(String(wall).trim().toLowerCase(), tag);
       pass('setTag', () => Native.setTag(String(wall), number));
     } catch (error) {
       warn('setTag failed', error);

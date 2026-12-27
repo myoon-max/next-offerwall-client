@@ -3,8 +3,7 @@
 Unity package `com.nextwavelab.next-offerwall` (Android and iOS). Add it in the Package Manager with the git address
 of this repository and `?path=/unity`.
 
-Requires Unity 6 (6000.0) or later. Unity 2022.3 and older are not supported: their Android build tools
-cannot build the Kotlin 2 code the package uses.
+Requires Unity 6 (6000.0) or later.
 
 ```csharp
 NextOfferwall.Init("YOUR_APP_ID", "YOUR_APP_KEY");

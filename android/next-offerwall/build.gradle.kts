@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
     id("com.android.library")
@@ -28,9 +29,13 @@ android {
     }
 }
 
+// Kotlin 2.4 and later no longer accept language version 1.9: keep this module's compiler at 2.3 or lower while apps on Kotlin 1.8 are supported.
 kotlin {
+    coreLibrariesVersion = "1.9.24"
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_1_8)
+        languageVersion.set(KotlinVersion.KOTLIN_1_9)
+        apiVersion.set(KotlinVersion.KOTLIN_1_9)
     }
 }
 
@@ -47,7 +52,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "io.nextwavelab"
                 artifactId = "next-offerwall"
-                version = "1.0.0"
+                version = "1.0.1"
             }
         }
     }

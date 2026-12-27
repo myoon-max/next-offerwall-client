@@ -372,7 +372,7 @@ extern "C" {
 /// NEXT Offerwall Mediation.
 /// It asks the server which offerwall to open for this tap and opens it:
 /// a web page offerwall in its own full-screen screen, or an offerwall you already
-/// integrated, through the open call you registered. If anything fails, your default offerwall opens.
+/// integrated, through the open call you registered. When none is chosen, your default offerwall opens.
 /// \code
 /// NextOfferwall.configure(appId: "YOUR_APP_ID", appKey: "YOUR_APP_KEY")
 /// NextOfferwall.setUserId(userId)

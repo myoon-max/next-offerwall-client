@@ -7,18 +7,23 @@ The offerwall's own SDK stays in your app exactly as it is today; nothing is rem
 
 | Step | Line | What it is for |
 |---|---|---|
-| Start | `init` (iOS: `configure`), `setUserId`, `setAdvertisingId` | Once, at app start and again after a login. Never leave the advertising ID empty: when the user has turned ad tracking off, pass the all-zero ID the system gives you as it is. With an empty advertising ID the button opens its own offerwall without mediation. |
+| Start | `init` (iOS: `configure`), `setUserId`, `setAdvertisingId` | At app start, again after a login, and on iOS again after the user answers the tracking prompt (the ID is all zeros until then). Call `setAdvertisingId` again when your app returns to the foreground, so a changed tracking setting is picked up. Never leave the advertising ID empty: when the user has turned ad tracking off, pass the all-zero ID the system gives you as it is. NEXT Offerwall Mediation needs it for every tap. |
 | Open code | `registerSdkWall("<name>") { the open call your app already uses }` | Tells NEXT Offerwall Mediation how to open that offerwall. |
 | Decision ID | `setTag("<name>") { id -> the offerwall's own field }` | One line. It runs right before your open call. |
 | Button | `show(placement, defaultWall)` | Replaces the open call in your button. `defaultWall` is the offerwall this button opened before. |
 
-**Two rules that decide whether the integration check in the portal turns green**
+**Two things to get right**
 
-1. **Same user ID.** Pass the *same variable* to `setUserId` and to the offerwall's SDK. Do the same for the advertising ID.
+1. **Same user ID.** Pass the *same variable* to `setUserId` and to the offerwall's SDK. Do the same for the advertising ID. Show the offerwall button only to users who have a user ID, so every reward reaches someone.
 2. **The decision ID line.** Copy it exactly as the card shows it. It is called with an empty string when there is
    nothing to pass, so an earlier ID is never sent again. Do not add an `if` around it.
 
-When an offerwall has no decision ID line, or does not send the ID back, rewards and revenue are still counted.
+Use `show` on every button that opens an offerwall without naming one. A button that shows an offerwall's name (for
+example a "Tapjoy" tile in a list of offerwalls) keeps opening that offerwall as it does today. Wherever your app opens
+an offerwall's SDK directly, run the same decision ID line with an empty string right before that open call, so that an
+earlier ID is not sent again.
+
+Rewards and revenue are counted the same with or without the decision ID.
 
 **How to check your integration:** finish one offer on a test device, then look at the integration check in the portal.
 It turns green when the offer in the "What counts" column below has arrived. Where a card has a decision ID line, that
@@ -45,8 +50,17 @@ In every card, `userId` and `advertisingId` are your app's own variables.
 
 The decision ID goes into `aff_sub5`.
 
-> Add the `aff_sub5` line. MyChips' SDK sends `aff_sub5` empty on advertiser conversions and on the sandbox Test Offer;
-> rewards and revenue are still counted. MyChips works both ways: through the web view, and through the MyChips SDK your app already has.
+> Add the `aff_sub5` line. MyChips works both ways: through the web view, and through the MyChips SDK your app already has.
+> If your app already uses `aff_sub5` for something else, leave the decision ID line out. Rewards and revenue are counted the same.
+
+**If your app gives MyChips rewards itself today** (`CheckReward` on Android, `checkReward` on Flutter, `getReward` on iOS, `GetReward` on React Native, `OnRewardReceived` on Unity), move them to your server in this order:
+
+1. Create a new ad unit without Self-Managed Currency and put it in your next app update. If you open MyChips in a webview, enter the new ad unit in the portal too. On Unity, leave the ad unit in your MyChips settings as it is and enter the new one in the portal only.
+2. Before you release that update, pick the new ad unit in the list at the top of MyChips Settings and paste the reward postback URL there only. Leave the global postback as it is.
+3. Keep your current ad unit and that reward code in the update too, so users still get rewards for offers they already started.
+4. Add the chargeback postback URL once most of your users are on the new version.
+
+If your app gives MyChips rewards itself and doesn't set a MyChips user ID today, leave the MyChips user ID line out (`MCOfferwallSDK.SetUserId` or `setUserId`) and use the web view for MyChips. A new user ID hides the rewards of offers users already started.
 
 ### MyChips · Android
 
@@ -150,19 +164,36 @@ NextOfferwall.show(placement: 'main', defaultWall: 'mychips');
 ```
 
 - `setAffSub5` is a method of `MCOfferwallSdk.instance`. MyChips' guide writes it as `MCOfferwallSDK.setAffSub5`, which does not compile.
-- pub.dev lists this plugin for Android. On iOS, keep whatever MyChips integration your app already has; nothing is removed.
-  Only the connection to NEXT Offerwall Mediation goes through the web view on iOS: once MyChips is set up as a web view
-  offerwall in the portal (its web view link saved), there are no lines to add, and `show` opens MyChips in the web view.
+- pub.dev lists this plugin for Android. On iOS, register the open call your app already uses for MyChips under the same
+  name, so that the button can open MyChips on both systems:
+
+  ```dart
+  NextOfferwall.registerSdkWall('mychips', open: () {
+    if (Platform.isIOS) { openYourMyChipsPageOnIos(); } else { navigator.push(MaterialPageRoute(builder: (context) => OfferwallPage(adunitId: 'YOUR_AD_UNIT_ID'))); }
+  });
+  ```
+
+  If your app has no MyChips on iOS, choose the web view for MyChips in the portal instead, and register the open call
+  on Android only (`if (Platform.isAndroid) { NextOfferwall.registerSdkWall('mychips', ...); }`). Android and iOS then
+  both open MyChips in the web view, and your Android MyChips SDK stays as the Android button's own offerwall.
 
 ### MyChips · Unity
 
-Keep the MyChips SDK your app already has; nothing is removed. On Unity, only the connection to NEXT Offerwall
-Mediation goes through the web view: once MyChips is set up as a web view offerwall in the portal (its web view link
-saved), there are no lines to add, and `NextOfferwall.Show("main", "mychips")` from your button opens MyChips in the web view.
+Keep the MyChips SDK your app already has; nothing is removed. On Unity, NEXT Offerwall Mediation opens MyChips in the
+web view: set MyChips up as a web view offerwall in the portal (its web view link saved). Register the open call your
+app already uses all the same, as the button's own offerwall:
+
+```csharp
+NextOfferwall.RegisterSdkWall("mychips", () => OpenMyChipsAsYourAppDoesToday());
+NextOfferwall.Show("main", "mychips");
+```
 
 ---
 
 ## BitLabs
+
+Add the card for your platform, and choose the web view for BitLabs in the portal. `show` then opens BitLabs in the web
+view, and the BitLabs SDK your app already has stays as the button's own offerwall.
 
 The decision ID goes into the tag `next_did`.
 
@@ -283,7 +314,7 @@ NextOfferwall.Show("main", "bitlabs");
 
 ## Tapjoy
 
-Supported for apps that receive rewards through their own server callback. Apps that use Tapjoy's managed currency are not covered in 1.0.
+For apps that use a self-managed currency in Tapjoy: the kind that sends rewards to your own server.
 
 There are two ways. **Use the basic one** unless Tapjoy's newer reward callback is already on for your app.
 
@@ -293,14 +324,12 @@ There are two ways. **Use the basic one** unless Tapjoy's newer reward callback 
 | Decision ID line | None | `setCustomParameter` |
 | Anything to ask Tapjoy support | Nothing | Nothing new, if the newer callback is already on |
 
-With the basic way, rewards and revenue are still counted.
+Both ways count rewards and revenue the same. If your app already uses `setCustomParameter` for something else, leave the decision ID line out.
 
-**When Tapjoy has nothing to show** (no content, a failed request, or it takes too long), the open call fails on the
-spot, as the cards show. The button's own offerwall then opens instead, so the user is never left with nothing.
+**When Tapjoy has nothing to show**, the button's own offerwall opens right away. The `nothing to show` line in each card does this.
 
-**Only add that failing line on a button whose own offerwall is another offerwall.** On a button that opened Tapjoy
-before (`defaultWall` is `"tapjoy"`), there is nothing else to open: register your open code exactly as it is today,
-without the failing line. Each card shows both.
+**Add that line only on a button whose own offerwall is another offerwall.** On a button that opened Tapjoy before
+(`defaultWall` is `"tapjoy"`), register your open code exactly as it is today, without that line. Each card shows both.
 
 Tapjoy's guides (they moved to Unity's site) show user ID calls that the current SDK does not have. Use the calls in the cards.
 
@@ -320,7 +349,7 @@ NextOfferwall.setAdvertisingId(advertisingId)
 
 // Open code (offerwall is the TJPlacement your app requests ahead, as it does today)
 NextOfferwall.registerSdkWall("tapjoy") { _ ->
-    check(offerwall.isContentReady) { "Tapjoy has nothing to show" }   // fails: the button's own offerwall opens instead
+    check(offerwall.isContentReady) { "Tapjoy has nothing to show" }   // the button's own offerwall opens
     offerwall.showContent()
 }
 
@@ -328,7 +357,7 @@ NextOfferwall.registerSdkWall("tapjoy") { _ ->
 NextOfferwall.show(activity, "main", "mychips")
 ```
 
-On a button that opened Tapjoy before, leave the failing line out — the open code is what your app runs today:
+On a button that opened Tapjoy before, leave the `nothing to show` line out — the open code is what your app runs today:
 
 ```kotlin
 NextOfferwall.registerSdkWall("tapjoy") { activity -> openTapjoyAsYourAppDoesToday(activity) }
@@ -377,7 +406,7 @@ NextOfferwall.setAdvertisingId(advertisingId)
 // Open code (offerwall is the TJPlacement your app requests ahead, as it does today)
 struct TapjoyHasNothingToShow: Error {}
 NextOfferwall.registerSdkWall("tapjoy") { viewController in
-    guard offerwall.isContentReady else { throw TapjoyHasNothingToShow() }   // fails: the button's own offerwall opens instead
+    guard offerwall.isContentReady else { throw TapjoyHasNothingToShow() }   // the button's own offerwall opens
     offerwall.showContent(with: viewController)
 }
 
@@ -385,7 +414,7 @@ NextOfferwall.registerSdkWall("tapjoy") { viewController in
 NextOfferwall.show(from: viewController, placement: "main", defaultWall: "mychips")
 ```
 
-On a button that opened Tapjoy before, leave the failing line out — the open code is what your app runs today:
+On a button that opened Tapjoy before, leave the `nothing to show` line out — the open code is what your app runs today:
 
 ```swift
 NextOfferwall.registerSdkWall("tapjoy") { viewController in openTapjoyAsYourAppDoesToday(from: viewController) }
@@ -425,7 +454,7 @@ NextOfferwall.setAdvertisingId(advertisingId);
 // Open code (offerwall is the TJPlacement your app requests ahead, as it does today)
 NextOfferwall.registerSdkWall('tapjoy', {
   open: () => {
-    if (!offerwall.isContentReady()) throw new Error('Tapjoy has nothing to show');   // fails: the button's own offerwall opens instead
+    if (!offerwall.isContentReady()) throw new Error('Tapjoy has nothing to show');   // the button's own offerwall opens
     offerwall.showContent();
   },
 });
@@ -434,7 +463,7 @@ NextOfferwall.registerSdkWall('tapjoy', {
 NextOfferwall.show({ placement: 'main', defaultWall: 'mychips' });
 ```
 
-On a button that opened Tapjoy before, leave the failing line out — the open code is what your app runs today:
+On a button that opened Tapjoy before, leave the `nothing to show` line out — the open code is what your app runs today:
 
 ```tsx
 NextOfferwall.registerSdkWall('tapjoy', { open: () => openTapjoyAsYourAppDoesToday() });
@@ -466,8 +495,8 @@ NextOfferwall.registerSdkWall('tapjoy', {
 ```
 
 - Keep the 2 seconds. After a longer wait the button's own offerwall opens by itself, and Tapjoy must not appear on top of it.
-- On a button that opened Tapjoy before, keep the 2 seconds as well. When Tapjoy is not ready in that time, a web offerwall set up
-  for your app opens if there is one; otherwise nothing opens.
+- On a button that opened Tapjoy before, keep the 2 seconds as well, and turn on at least one web offerwall in the portal.
+  It opens when Tapjoy has nothing to show.
 - The user ID call is `Tapjoy.setUserId`. `Tapjoy.setUserID` from Tapjoy's guide does not exist in 14.9.0.
 
 ### Tapjoy · Flutter
@@ -484,7 +513,7 @@ NextOfferwall.setAdvertisingId(advertisingId);
 
 // Open code (offerwall is the TJPlacement your app requests ahead, as it does today)
 NextOfferwall.registerSdkWall('tapjoy', open: () async {
-  if (!await offerwall.isContentReady()) throw StateError('Tapjoy has nothing to show');   // fails: the button's own offerwall opens instead
+  if (!await offerwall.isContentReady()) throw StateError('Tapjoy has nothing to show');   // the button's own offerwall opens
   await offerwall.showContent();
 });
 
@@ -492,7 +521,7 @@ NextOfferwall.registerSdkWall('tapjoy', open: () async {
 NextOfferwall.show(placement: 'main', defaultWall: 'mychips');
 ```
 
-On a button that opened Tapjoy before, leave the failing line out — the open code is what your app runs today:
+On a button that opened Tapjoy before, leave the `nothing to show` line out — the open code is what your app runs today:
 
 ```dart
 NextOfferwall.registerSdkWall('tapjoy', open: () => openTapjoyAsYourAppDoesToday());
@@ -516,14 +545,14 @@ NextOfferwall.registerSdkWall('tapjoy', open: () async {
   );
   await placement.requestContent();
   final show = await ready.future.timeout(const Duration(seconds: 2), onTimeout: () => false);
-  if (!show) throw StateError('Tapjoy has nothing to show');   // fails: the button's own offerwall opens instead
+  if (!show) throw StateError('Tapjoy has nothing to show');   // the button's own offerwall opens
   await placement.showContent();
 });
 ```
 
 - Keep the 2 seconds. After a longer wait the button's own offerwall opens by itself, and Tapjoy must not appear on top of it.
-- On a button that opened Tapjoy before, keep the 2 seconds as well. When Tapjoy is not ready in that time, a web offerwall set up
-  for your app opens if there is one; otherwise nothing opens.
+- On a button that opened Tapjoy before, keep the 2 seconds as well, and turn on at least one web offerwall in the portal.
+  It opens when Tapjoy has nothing to show.
 
 ### Tapjoy · Unity
 
@@ -541,7 +570,7 @@ NextOfferwall.SetAdvertisingId(advertisingId);
 // Open code (offerwall is the TJPlacement your app requests ahead, as it does today)
 NextOfferwall.RegisterSdkWall("tapjoy", () =>
 {
-    if (!offerwall.IsContentReady()) throw new InvalidOperationException("Tapjoy has nothing to show");   // fails: the button's own offerwall opens instead
+    if (!offerwall.IsContentReady()) throw new InvalidOperationException("Tapjoy has nothing to show");   // the button's own offerwall opens
     offerwall.ShowContent();
 });
 
@@ -549,7 +578,7 @@ NextOfferwall.RegisterSdkWall("tapjoy", () =>
 NextOfferwall.Show("main", "mychips");
 ```
 
-On a button that opened Tapjoy before, leave the failing line out — the open code is what your app runs today:
+On a button that opened Tapjoy before, leave the `nothing to show` line out — the open code is what your app runs today:
 
 ```csharp
 NextOfferwall.RegisterSdkWall("tapjoy", () => OpenTapjoyAsYourAppDoesToday());
@@ -578,13 +607,13 @@ NextOfferwall.RegisterSdkWall("tapjoy", () => TJPlacement.CreatePlacement("YOUR_
 
 Playtime SDK 5. The decision ID goes into `metadata1` of the catalog options, each time the catalog opens.
 
-- Give adjoe the *same* `userId` variable you pass to `setUserId`. If adjoe gets no user ID it makes its own, and the
-  integration check turns red. After a login, initialize Playtime again with the new user ID.
+- Give adjoe the *same* `userId` variable you pass to `setUserId`, so rewards arrive under your own user IDs. After a
+  login, initialize Playtime again with the new user ID.
 - If your app already passes `CatalogOptions`, keep its values and add `metadata` to it.
 - adjoe needs iOS 14.0 or later and App Attest set up for your app (see adjoe's guide).
-- The decision ID uses `metadata1`. If your app already puts its own value in `metadata1`, the two collide, and the decision ID line cannot be used.
-- Playtime SDK 4 and Unity: there is no decision ID line in this version of the cards. Register the open call your app
-  already uses; rewards and revenue are still counted.
+- If your app already uses `metadata1` for something else, leave the decision ID line out. Rewards and revenue are counted the same.
+- Playtime SDK 4 and Unity need no decision ID line: register the open call your app already uses. Rewards and revenue
+  are counted the same.
 
 ### adjoe · Android
 
@@ -704,12 +733,14 @@ NextOfferwall.RegisterSdkWall("adjoe", () =>
 NextOfferwall.Show("main", "adjoe");
 ```
 
-- There is no decision ID line on Unity. Rewards and revenue are still counted.
+- Unity needs no decision ID line.
 
 ---
 
 ## TNK
 
-Supported for apps that receive rewards through their own server callback. Apps that use TNK's server-managed points are not covered in 1.0.
+For apps whose 포인트 관리 (point management) at TNK is set to 자체서버에서 관리 (your own server), so that rewards arrive at your server.
 
-TNK is a web view offerwall. There is no app code to add: once TNK is set up for your app, `show` from your button opens it.
+TNK is a web view offerwall. There is no app code to add for it: once TNK is set up for your app, `show` from your
+button opens it. If your app already has the TNK SDK, keep it, register the open call you use today under the name
+`tnk`, and pass `tnk` as the `defaultWall` of the button that opened it before.

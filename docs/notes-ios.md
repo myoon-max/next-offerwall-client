@@ -2,16 +2,14 @@
 
 What an iOS app should know besides the lines in the [integration cards](integration-cards.md).
 
-## Web cache of your app
+## Web views in your app
 
-While an offerwall web page is open, NEXT Offerwall Mediation empties the web cache of your app (the files
-`WKWebView` keeps on disk and in memory for the default website data store). It does this when the page opens
-and again after each page has loaded, so that an offerwall page is always loaded from its server.
+Offerwall pages always load their newest version. For this, the cached files of the default website data store are
+cleared while an offerwall page is open.
 
-- Cookies and local storage are kept. A user stays signed in to an offerwall between openings.
-- If your app has other web views that use the default website data store, their cached files are removed too.
-  Those web views keep working; they load their files from the network again the next time. Nothing else of
-  theirs is changed.
+- Cookies, local storage and sign-ins stay, in offerwalls and in your own web views.
+- Your own web views load their files from the network again the next time they open.
+- Add `NSCameraUsageDescription` to your Info.plist. Receipt and survey offers let users take a photo, and iOS closes an app that opens the camera without it.
 
 ## adjoe
 
@@ -25,4 +23,4 @@ and again after each page has loaded, so that an offerwall page is always loaded
   ```
 
 - Your app must show the App Tracking Transparency prompt (the system's "Allow tracking?" question).
-- Users who have iCloud Private Relay turned on cannot use adjoe.
+- adjoe's own rule: a user needs to turn iCloud Private Relay off to use adjoe.

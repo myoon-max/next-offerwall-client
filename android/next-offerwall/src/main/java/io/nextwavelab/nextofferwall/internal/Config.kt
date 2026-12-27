@@ -68,7 +68,9 @@ internal class RemoteConfig(
      * It is the server's "fallback_wall" and nothing else: the server alone picks it (it sends one whenever the app has a
      * web offerwall, in "on" and "off" answers alike). null when the answer has none; the device never picks one from the list.
      */
-    val fallbackWall: WallConfig? = null
+    val fallbackWall: WallConfig? = null,
+    /** The request body of the events call stays at or under this many bytes ("events.max_bytes" of the settings). */
+    val eventsMaxBytes: Long = EVENTS_DEFAULT_MAX_BYTES
 ) {
     fun wall(name: String?): WallConfig? {
         if (name == null) return null
@@ -107,8 +109,20 @@ internal class RemoteConfig(
                 clamp(ev?.optLong("flush_sec", 30L) ?: 30L, 5L, 3600L),
                 clamp(o.optLong("config_ttl_sec", 3600L), 60L, 86400L),
                 clamp(o.optLong("open_ack_timeout_ms", 3000L), 500L, 15000L),
-                fallback
+                fallback,
+                maxBytes(ev)
             )
+        }
+
+        /** "events.max_bytes" when it is a whole number of 1 or more; otherwise the built-in limit. */
+        private fun maxBytes(ev: JSONObject?): Long {
+            val n = when (val v = ev?.opt("max_bytes")) {
+                is Int -> v.toLong()
+                is Long -> v
+                is Double -> if (v >= 1.0 && v <= 9.0e15 && v == Math.floor(v)) v.toLong() else 0L
+                else -> 0L
+            }
+            return if (n >= 1L) n else EVENTS_DEFAULT_MAX_BYTES
         }
 
         private fun clamp(v: Long, lo: Long, hi: Long): Long = if (v < lo) lo else if (v > hi) hi else v
@@ -171,7 +185,8 @@ internal class Decision(
 
     companion object {
         fun from(result: HttpResult): Decision {
-            if (result.status == 404) return Decision(null, null, null, null, "unknown_app_or_key", true)
+            // Only the server's own "unknown app or key" answer. Any other 404 is a server that cannot be reached ("http_404").
+            if (ServerAnswer.keyRejected(result)) return Decision(null, null, null, null, "unknown_app_or_key", true)
             if (result.status != 200 || result.body == null) {
                 return Decision(null, null, null, null, if (result.status < 0) "network" else "http_" + result.status, false)
             }

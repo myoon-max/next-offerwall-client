@@ -12,7 +12,16 @@ internal object UrlTemplate {
         URLEncoder.encode(value, "UTF-8").replace("+", "%20")
 
     private val DECISION_SLOT = Regex("([?&])[A-Za-z0-9_-]+=\\{decision_id\\}(&|$)")
-    private val AD_SLOT = Regex("\\{(gaid|idfa|ad_id|ad_id_32|ad_id_upper|ad_id_32_upper)\\}")
+    /**
+     * The advertising ID placeholders this version fills. The one list for filling an address, for finding a
+     * placeholder in it, and for telling the server which ones this version knows ([SLOTS_PARAM]).
+     */
+    val AD_SLOTS: List<String> = listOf("gaid", "idfa", "ad_id", "ad_id_32", "ad_id_upper", "ad_id_32_upper")
+
+    /** The value of "slots" in the settings and decide requests. */
+    val SLOTS_PARAM: String = AD_SLOTS.joinToString(",")
+
+    private val AD_SLOT = Regex("\\{(" + AD_SLOTS.joinToString("|") + ")\\}")
 
     internal fun dropDecisionSlot(template: String): String =
         DECISION_SLOT.replace(template) { m -> if (m.groupValues[2].isNotEmpty()) m.groupValues[1] else "" }.trimEnd('?', '&')
@@ -70,12 +79,19 @@ internal object UrlTemplate {
         return p.base + (if (keep.isNotEmpty()) "?" + keep.joinToString("&") else "") + p.hash
     }
 
+    /** What one placeholder of [AD_SLOTS] is filled with on Android. */
+    private fun adValue(slot: String, raw: String): String = when (slot) {
+        "gaid", "ad_id" -> raw
+        "ad_id_32" -> raw.replace("-", "")
+        "ad_id_upper" -> raw.uppercase(Locale.ROOT)
+        "ad_id_32_upper" -> raw.uppercase(Locale.ROOT).replace("-", "")
+        else -> ""   // {idfa}: nothing on Android
+    }
+
     private fun fillAd(text: String, raw: String): String {
-        val upper = raw.uppercase(Locale.ROOT)
-        return text.replace("{gaid}", raw).replace("{idfa}", "").replace("{ad_id}", raw)
-            .replace("{ad_id_32}", raw.replace("-", ""))
-            .replace("{ad_id_upper}", upper)
-            .replace("{ad_id_32_upper}", upper.replace("-", ""))
+        var out = text
+        for (slot in AD_SLOTS) out = out.replace("{$slot}", adValue(slot, raw))
+        return out
     }
 
     /** Removes every parameter whose value is an advertising ID placeholder that would be filled with nothing. Unchanged when there is none. */

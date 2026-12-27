@@ -3,7 +3,7 @@ import UIKit
 
 /// Optional settings for `NextOfferwall.configure`.
 public struct NextOfferwallOptions {
-    /// Server address. Change it only for tests against a local mock server.
+    /// Server address. Change it only for tests against a local mock server. Leave it out of release builds.
     public var baseUrl: String
     /// Prints detailed log lines that start with "[NextOfferwall]".
     public var debugLogging: Bool
@@ -18,7 +18,7 @@ public struct NextOfferwallOptions {
 ///
 /// It asks the server which offerwall to open for this tap and opens it:
 /// a web page offerwall in its own full-screen screen, or an offerwall you already
-/// integrated, through the open call you registered. If anything fails, your default offerwall opens.
+/// integrated, through the open call you registered. When none is chosen, your default offerwall opens.
 ///
 /// ```swift
 /// NextOfferwall.configure(appId: "YOUR_APP_ID", appKey: "YOUR_APP_KEY")
@@ -82,13 +82,13 @@ public final class NextOfferwall: NSObject {
         core.setTag(wall, tagger: tagger)
     }
 
-    /// Call from your offerwall button. Opens the decided offerwall, or your default offerwall if no decision arrives in time.
+    /// Call from your offerwall button. Opens the chosen offerwall, or your default offerwall when none is chosen.
     /// Taps made while a decision is on its way are ignored.
     public static func show(from viewController: UIViewController, placement: String = "default") {
         do {
             try core.show(from: viewController, placement: placement)
         } catch {
-            Log.e("show: the app's own offerwall open call failed; nothing was opened", error)
+            Log.e("the open call your app registered threw an error", error)
         }
     }
 
@@ -103,7 +103,7 @@ public final class NextOfferwall: NSObject {
         do {
             try core.show(from: viewController, placement: placement, defaultWall: defaultWall)
         } catch {
-            Log.e("show: the app's own offerwall open call failed; nothing was opened", error)
+            Log.e("the open call your app registered threw an error", error)
         }
     }
 

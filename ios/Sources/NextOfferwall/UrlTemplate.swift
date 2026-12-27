@@ -119,19 +119,34 @@ enum UrlTemplate {
         return p.base + (keep.isEmpty ? "" : "?" + keep.joined(separator: "&")) + p.hash
     }
 
+    /// The advertising ID placeholders this version fills. The one list for filling an address, for finding a
+    /// placeholder in it, and for telling the server which ones this version knows (slotsParam).
+    static let adSlots = ["gaid", "idfa", "ad_id", "ad_id_32", "ad_id_upper", "ad_id_32_upper"]
+
+    /// The value of "slots" in the settings and decide requests.
+    static let slotsParam = adSlots.joined(separator: ",")
+
+    /// What one placeholder of adSlots is filled with.
+    private static func adValue(_ slot: String, _ raw: String, _ os: OSKind) -> String {
+        switch slot {
+        case "gaid": return os == .android ? raw : ""
+        case "idfa": return os == .ios ? raw : ""
+        case "ad_id": return raw
+        case "ad_id_32": return raw.replacingOccurrences(of: "-", with: "")
+        case "ad_id_upper": return raw.uppercased()
+        case "ad_id_32_upper": return raw.uppercased().replacingOccurrences(of: "-", with: "")
+        default: return ""
+        }
+    }
+
     private static func fillAd(_ text: String, _ raw: String, _ os: OSKind) -> String {
-        let upper = raw.uppercased()
-        return text.replacingOccurrences(of: "{gaid}", with: os == .android ? raw : "")
-            .replacingOccurrences(of: "{idfa}", with: os == .ios ? raw : "")
-            .replacingOccurrences(of: "{ad_id}", with: raw)
-            .replacingOccurrences(of: "{ad_id_32}", with: raw.replacingOccurrences(of: "-", with: ""))
-            .replacingOccurrences(of: "{ad_id_upper}", with: upper)
-            .replacingOccurrences(of: "{ad_id_32_upper}", with: upper.replacingOccurrences(of: "-", with: ""))
+        var out = text
+        for slot in adSlots { out = out.replacingOccurrences(of: "{" + slot + "}", with: adValue(slot, raw, os)) }
+        return out
     }
 
     private static func hasAdSlot(_ value: String) -> Bool {
-        value.contains("{gaid}") || value.contains("{idfa}") || value.contains("{ad_id}")
-            || value.contains("{ad_id_32}") || value.contains("{ad_id_upper}") || value.contains("{ad_id_32_upper}")
+        adSlots.contains { value.contains("{" + $0 + "}") }
     }
 
     /// Removes every parameter whose value is an advertising ID placeholder that would be filled with nothing.

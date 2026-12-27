@@ -1,6 +1,6 @@
 {
   "name": "react-native-next-offerwall",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "NEXT Offerwall Mediation for React Native. One call opens the offerwall the server picks; your own offerwall stays the default.",
   "homepage": "https://github.com/myoon-max/next-offerwall-client",
   "repository": {

@@ -19,14 +19,14 @@ using System.Runtime.InteropServices;
 /// <summary>Options for <see cref="NextOfferwall.Init"/>.</summary>
 public sealed class NextOfferwallOptions
 {
-    /// <summary>Server address. Leave it empty; set it only for tests against a local mock server.</summary>
+    /// <summary>Server address. Leave it empty; set it only for tests against a local mock server. Leave it out of release builds.</summary>
     public string BaseUrl;
 
     /// <summary>Prints detailed log lines with the tag "NextOfferwall".</summary>
     public bool DebugLogging;
 }
 
-/// <summary>NEXT Offerwall Mediation. No function here throws: whatever goes wrong, the default offerwall opens.</summary>
+/// <summary>NEXT Offerwall Mediation. No function here throws.</summary>
 public static class NextOfferwall
 {
     private static readonly object Gate = new object();
@@ -34,9 +34,12 @@ public static class NextOfferwall
     /// <summary>The same open calls by offerwall name (trimmed, lower case), for a button that names its own default offerwall.</summary>
     private static readonly Dictionary<string, Action> OpenCallsByName = new Dictionary<string, Action>();
     private static readonly Dictionary<long, Action<string>> TagCalls = new Dictionary<long, Action<string>>();
+    /// <summary>The same tag calls by offerwall name (trimmed, lower case), for an open made here without the Android or iOS side.</summary>
+    private static readonly Dictionary<string, Action<string>> TagCallsByName = new Dictionary<string, Action<string>>();
     private static readonly HashSet<long> Cancelled = new HashSet<long>();
     private static readonly Queue<Action> ForMainThread = new Queue<Action>();
     private static Action defaultOpenCall;
+    private static string defaultWallName;
     private static long lastNumber;
     private static bool passedOn;
 
@@ -82,8 +85,13 @@ public static class NextOfferwall
         {
             number = ++lastNumber;
             OpenCalls[number] = open;
-            OpenCallsByName[(wall ?? "").Trim().ToLowerInvariant()] = open;
-            if (isDefault) defaultOpenCall = open;
+            string name = (wall ?? "").Trim().ToLowerInvariant();
+            OpenCallsByName[name] = open;
+            if (isDefault)
+            {
+                defaultOpenCall = open;
+                defaultWallName = name;
+            }
         }
         Guarded("RegisterSdkWall", () =>
         {
@@ -104,6 +112,7 @@ public static class NextOfferwall
         {
             number = ++lastNumber;
             TagCalls[number] = tag;
+            TagCallsByName[(wall ?? "").Trim().ToLowerInvariant()] = tag;
         }
         Guarded("SetTag", () => Native.SetTag(wall ?? "", number));
     }
@@ -136,7 +145,7 @@ public static class NextOfferwall
         }
         catch (Exception error)
         {
-            Debug.LogWarning("NextOfferwall: " + name + " could not be passed on (" + error.GetType().Name + ": " + error.Message + ")");
+            Debug.LogWarning("NextOfferwall: " + name + ": check that the Android and iOS parts of this package are in the app build (" + error.GetType().Name + ": " + error.Message + ")");
             return false;
         }
     }
@@ -145,15 +154,34 @@ public static class NextOfferwall
     {
         // The button's own default offerwall when the app registered it, otherwise the one registered with isDefault.
         Action open = null;
+        Action<string> tag = null;
         lock (Gate)
         {
-            if (!string.IsNullOrEmpty(defaultWall)) OpenCallsByName.TryGetValue(defaultWall.Trim().ToLowerInvariant(), out open);
-            if (open == null) open = defaultOpenCall;
+            string name = string.IsNullOrEmpty(defaultWall) ? null : defaultWall.Trim().ToLowerInvariant();
+            if (name != null) OpenCallsByName.TryGetValue(name, out open);
+            if (open == null)
+            {
+                open = defaultOpenCall;
+                name = defaultWallName;
+            }
+            if (open != null && name != null) TagCallsByName.TryGetValue(name, out tag);
         }
         if (open == null)
         {
             Debug.LogError("NextOfferwall: no default offerwall to open. Register the offerwall your button opens today: RegisterSdkWall(name, open, isDefault: true)");
             return;
+        }
+        // It opens without a decision: its tag call gets an empty string first, so that an earlier decision ID is not sent again.
+        if (tag != null)
+        {
+            try
+            {
+                tag("");
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning("NextOfferwall: the tag call failed (" + error.GetType().Name + ": " + error.Message + ")");
+            }
         }
         try
         {
@@ -161,7 +189,7 @@ public static class NextOfferwall
         }
         catch (Exception error)
         {
-            Debug.LogError("NextOfferwall: the default offerwall failed to open (" + error + ")");
+            Debug.LogError("NextOfferwall: check the open call of your default offerwall (" + error + ")");
         }
     }
 

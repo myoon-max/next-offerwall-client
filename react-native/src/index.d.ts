@@ -9,7 +9,7 @@
 export type NextOfferwallInitOptions = {
   appId: string;
   appKey: string;
-  /** Server address. Leave it out; set it only for tests against a local mock server. */
+  /** Server address. Leave it out; set it only for tests against a local mock server. Leave it out of release builds. */
   baseUrl?: string;
   /** Prints detailed log lines with the tag "NextOfferwall". */
   debugLogging?: boolean;
@@ -40,7 +40,7 @@ export type NextOfferwallShowOptions = {
   defaultWall?: string;
 };
 
-/** NEXT Offerwall Mediation. No function here throws: whatever goes wrong, the default offerwall opens. */
+/** NEXT Offerwall Mediation. No function here throws. */
 export declare const NextOfferwall: {
   /** Step 2. Call once when the app starts. */
   init(options: NextOfferwallInitOptions): Promise<void>;

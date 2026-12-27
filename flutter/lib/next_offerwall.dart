@@ -23,7 +23,7 @@ import 'package:flutter/widgets.dart';
 class NextOfferwallOptions {
   const NextOfferwallOptions({this.baseUrl, this.debugLogging = false});
 
-  /// Server address. Leave it out; set it only for tests against a local mock server.
+  /// Server address. Leave it out; set it only for tests against a local mock server. Leave it out of release builds.
   final String? baseUrl;
 
   /// Prints detailed log lines with the tag "NextOfferwall".
@@ -37,7 +37,7 @@ typedef NextOfferwallOpen = FutureOr<void> Function();
 /// Receives the decision ID right before the open call of the same offerwall runs.
 typedef NextOfferwallTag = FutureOr<void> Function(String decisionId);
 
-/// NEXT Offerwall Mediation. No function here throws: whatever goes wrong, the default offerwall opens.
+/// NEXT Offerwall Mediation. No function here throws.
 class NextOfferwall {
   NextOfferwall._();
 
@@ -47,8 +47,11 @@ class NextOfferwall {
   /// The same open calls by offerwall name (trimmed, lower case), for a button that names its own default offerwall.
   static final Map<String, NextOfferwallOpen> _openCallsByName = <String, NextOfferwallOpen>{};
   static final Map<int, NextOfferwallTag> _tagCalls = <int, NextOfferwallTag>{};
+  /// The same tag calls by offerwall name (trimmed, lower case), for an open made here without the Android or iOS side.
+  static final Map<String, NextOfferwallTag> _tagCallsByName = <String, NextOfferwallTag>{};
   static final Set<int> _cancelled = <int>{};
   static NextOfferwallOpen? _defaultOpenCall;
+  static String? _defaultWallName;
   static int _lastNumber = 0;
   static bool _listening = false;
 
@@ -78,8 +81,12 @@ class NextOfferwall {
   static void registerSdkWall(String wall, {bool isDefault = false, required NextOfferwallOpen open}) {
     final int number = ++_lastNumber;
     _openCalls[number] = open;
-    _openCallsByName[wall.trim().toLowerCase()] = open;
-    if (isDefault) _defaultOpenCall = open;
+    final String name = wall.trim().toLowerCase();
+    _openCallsByName[name] = open;
+    if (isDefault) {
+      _defaultOpenCall = open;
+      _defaultWallName = name;
+    }
     _call('registerSdkWall', <String, Object?>{'wall': wall, 'isDefault': isDefault, 'number': number});
   }
 
@@ -88,6 +95,7 @@ class NextOfferwall {
   static void setTag(String wall, NextOfferwallTag tag) {
     final int number = ++_lastNumber;
     _tagCalls[number] = tag;
+    _tagCallsByName[wall.trim().toLowerCase()] = tag;
     _call('setTag', <String, Object?>{'wall': wall, 'number': number});
   }
 
@@ -101,7 +109,7 @@ class NextOfferwall {
     if (defaultWall != null) arguments['defaultWall'] = defaultWall;
     _call('show', arguments).then((bool passedOn) {
       // The Android or iOS side could not be reached (or has no screen to open from): open the default offerwall here.
-      if (!passedOn) _openDefaultHere(defaultWall);
+      if (!passedOn) unawaited(_openDefaultHere(defaultWall));
     });
   }
 
@@ -121,28 +129,38 @@ class NextOfferwall {
       final Object? answer = await _channel.invokeMethod<Object?>(method, arguments);
       return answer != false;
     } catch (error) {
-      debugPrint('NextOfferwall: $method could not be passed on ($error)');
+      debugPrint('NextOfferwall: $method: check that the Android and iOS parts of this package are in the app build ($error)');
       return false;
     }
   }
 
-  static void _openDefaultHere(String? defaultWall) {
+  static Future<void> _openDefaultHere(String? defaultWall) async {
     // The button's own default offerwall when the app registered it, otherwise the one registered with isDefault.
-    final NextOfferwallOpen? own = defaultWall == null ? null : _openCallsByName[defaultWall.trim().toLowerCase()];
+    final String? ownName = defaultWall?.trim().toLowerCase();
+    final NextOfferwallOpen? own = ownName == null ? null : _openCallsByName[ownName];
     final NextOfferwallOpen? open = own ?? _defaultOpenCall;
     if (open == null) {
       debugPrint('NextOfferwall: no default offerwall to open. Register the offerwall your button opens today: registerSdkWall(name, isDefault: true, open: ...)');
       return;
     }
+    // It opens without a decision: its tag call gets an empty string first, so that an earlier decision ID is not sent again.
+    final NextOfferwallTag? tag = _tagCallsByName[own != null ? ownName : _defaultWallName];
+    if (tag != null) {
+      try {
+        await tag('');
+      } catch (error) {
+        debugPrint('NextOfferwall: the tag call failed ($error)');
+      }
+    }
     try {
       final FutureOr<void> running = open();
       if (running is Future<void>) {
         running.catchError((Object error) {
-          debugPrint('NextOfferwall: the default offerwall failed to open ($error)');
+          debugPrint('NextOfferwall: check the open call of your default offerwall ($error)');
         });
       }
     } catch (error) {
-      debugPrint('NextOfferwall: the default offerwall failed to open ($error)');
+      debugPrint('NextOfferwall: check the open call of your default offerwall ($error)');
     }
   }
 

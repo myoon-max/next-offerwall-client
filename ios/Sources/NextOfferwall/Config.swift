@@ -68,6 +68,8 @@ struct RemoteConfig {
     /// It is the server's "fallback_wall" and nothing else: the server alone picks it. nil when the answer has none;
     /// the device never picks one from the list.
     let fallbackWall: WallConfig?
+    /// The request body of the events call stays at or under this many bytes ("events.max_bytes" of the settings).
+    var eventsMaxBytes: Int64 = EventQueue.defaultMaxBytes
 
     func wall(_ name: String?) -> WallConfig? {
         guard let name = name else { return nil }
@@ -106,8 +108,15 @@ struct RemoteConfig {
             eventsFlushSec: Json.clamp(ev?.long("flush_sec", 30) ?? 30, 5, 3600),
             configTtlSec: Json.clamp(o.long("config_ttl_sec", 3600), 60, 86400),
             openAckTimeoutMs: Json.clamp(o.long("open_ack_timeout_ms", 3000), 500, 15000),
-            fallbackWall: fallback
+            fallbackWall: fallback,
+            eventsMaxBytes: maxBytes(ev)
         )
+    }
+
+    /// "events.max_bytes" when it is a whole number of 1 or more; otherwise the built-in limit.
+    private static func maxBytes(_ ev: [String: JSONValue]?) -> Int64 {
+        if case .number(let d)? = ev?["max_bytes"], d >= 1, d <= 9.0e15, d == d.rounded(.down) { return Int64(d) }
+        return EventQueue.defaultMaxBytes
     }
 }
 
@@ -153,7 +162,8 @@ struct Decision {
     }
 
     static func from(_ result: HttpResult) -> Decision {
-        if result.status == 404 { return none("unknown_app_or_key", keyRejected: true) }
+        // Only the server's own "unknown app or key" answer. Any other 404 is a server that cannot be reached ("http_404").
+        if ServerAnswer.keyRejected(result) { return none("unknown_app_or_key", keyRejected: true) }
         guard result.status == 200, let body = result.body else {
             return none(result.status < 0 ? "network" : "http_\(result.status)")
         }
