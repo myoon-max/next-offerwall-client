@@ -14,7 +14,7 @@ The offerwall's own SDK stays in your app exactly as it is today; nothing is rem
 
 **Two things to get right**
 
-1. **Same user ID.** Pass the *same variable* to `setUserId` and to the offerwall's SDK. Do the same for the advertising ID. Show the offerwall button only to users who have a user ID, so every reward reaches someone.
+1. **Same user ID.** Pass the *same variable* to `setUserId` and to the offerwall's SDK. Do the same for the advertising ID. Show the offerwall button only to users who have a user ID, so every reward reaches someone. When a user logs out, call setUserId(null). The user ID is not stored on the device, so call setUserId again each time your app starts.
 2. **The decision ID line.** Copy it exactly as the card shows it. It is called with an empty string when there is
    nothing to pass, so an earlier ID is never sent again. Do not add an `if` around it.
 
@@ -55,7 +55,7 @@ The decision ID goes into `aff_sub5`.
 
 **If your app gives MyChips rewards itself today** (`CheckReward` on Android, `checkReward` on Flutter, `getReward` on iOS, `GetReward` on React Native, `OnRewardReceived` on Unity), move them to your server in this order:
 
-1. Create a new ad unit without Self-Managed Currency and put it in your next app update. If you open MyChips in a webview, enter the new ad unit in the portal too. On Unity, leave the ad unit in your MyChips settings as it is and enter the new one in the portal only.
+1. Create a new ad unit without Self-Managed Currency and put it in your next app update. If you open MyChips in a webview, enter the new ad unit in the portal too. On Unity, leave the ad unit in your MyChips settings as it is and enter the new one in the portal only. Give the new ad unit the same Margin and Virtual Currency settings as your current one, or the same offer pays a different reward.
 2. Before you release that update, pick the new ad unit in the list at the top of MyChips Settings and paste the reward postback URL there only. Leave the global postback as it is.
 3. Keep your current ad unit and that reward code in the update too, so users still get rewards for offers they already started.
 4. Add the chargeback postback URL once most of your users are on the new version.
@@ -389,7 +389,7 @@ NextOfferwall.registerSdkWall("tapjoy") { activity ->
   gives Tapjoy a time limit, call it when the limit runs out too, and do not show Tapjoy after that.
 - On a button that opened Tapjoy before, there is no other offerwall to open: in those callbacks do what your app does today.
 - The user ID call is `Tapjoy.setUserID(userId, listener)`. `Tapjoy.setUserId(userId)` from Tapjoy's guide does not exist in 14.9.0.
-- Tapjoy SDK 14.9.0 needs Android 6.0 (API 23) or later.
+- Tapjoy SDK 14.9.0 opens only on Android 7.0 (API 24) or later.
 
 ### Tapjoy · iOS
 

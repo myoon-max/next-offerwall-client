@@ -1,5 +1,5 @@
 // Brings the Kotlin standard library into the Unity build. The core (next-offerwall.aar next to this folder,
-// built by this repository's CI from the same commit) is written in Kotlin and needs it at run time;
+// built from the same source as this repository) is written in Kotlin and needs it at run time;
 // a Unity project does not always have it.
 apply plugin: 'com.android.library'
 
@@ -8,6 +8,8 @@ android {
     compileSdkVersion 34
     defaultConfig {
         minSdkVersion 21
+        // Rules that go with this library into the game's own build when the game turns on Minify.
+        consumerProguardFiles 'consumer-rules.pro'
     }
 }
 

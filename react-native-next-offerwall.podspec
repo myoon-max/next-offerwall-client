@@ -9,11 +9,12 @@ Pod::Spec.new do |s|
   s.summary      = "NEXT Offerwall Mediation for React Native."
   s.description  = package["description"]
   s.homepage     = package["homepage"]
+  s.license      = package["license"]
   s.author       = "Nextwave Lab"
   s.platforms    = { :ios => "13.4" }
   s.source       = { :git => "https://github.com/myoon-max/next-offerwall-client.git", :tag => "#{s.version}" }
   s.source_files = "react-native/ios/**/*.{h,m,mm}"
-  # The core, built by this repository's CI from the same commit.
+  # The core, built from the same source as this repository.
   s.vendored_frameworks = "react-native/Frameworks/NextOfferwall.xcframework"
 
   install_modules_dependencies(s)

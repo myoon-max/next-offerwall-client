@@ -25,7 +25,7 @@ dependencies:
     git:
       url: https://github.com/myoon-max/next-offerwall-client.git
       path: flutter
-      ref: 1.0.1
+      ref: 1.0.2
 ```
 
 On Android, also add the JitPack repository line to android/build.gradle (see README).
@@ -46,7 +46,7 @@ NextOfferwall.show(placement: 'main');
 ## React Native
 
 ```sh
-npm install github:myoon-max/next-offerwall-client#1.0.1
+npm install github:myoon-max/next-offerwall-client#1.0.2
 ```
 
 On Android, also add the JitPack repository line to android/build.gradle (see README).
@@ -77,7 +77,7 @@ NextOfferwall.show({ placement: 'main' });
 Package Manager > Add package from git URL:
 
 ```
-https://github.com/myoon-max/next-offerwall-client.git?path=/unity#1.0.1
+https://github.com/myoon-max/next-offerwall-client.git?path=/unity#1.0.2
 ```
 
 ```csharp

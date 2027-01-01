@@ -1,5 +1,5 @@
 // iOS side of NEXT Offerwall Mediation for Unity: C functions for Runtime/NextOfferwall.cs.
-// They pass calls on to the core (NextOfferwall.xcframework, built by this repository's CI from the same commit)
+// They pass calls on to the core (NextOfferwall.xcframework, built from the same source as this repository)
 // and hand the core's requests to C#. Nothing is decided here.
 #import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>

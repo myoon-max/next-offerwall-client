@@ -42,7 +42,7 @@ class NextOfferwallOptions @JvmOverloads constructor(
  * ```
  */
 object NextOfferwall {
-    const val VERSION = "1.0.1"
+    const val VERSION = "1.0.2"
     const val DEFAULT_BASE_URL = "https://nextofferwall.com"
 
     /** Call once when the app starts. Loads the remote settings in the background. */

@@ -1,6 +1,6 @@
 name: next_offerwall
 description: "NEXT Offerwall Mediation for Flutter. One call opens the offerwall the server picks; your own offerwall stays the default."
-version: 1.0.1
+version: 1.0.2
 homepage: https://github.com/myoon-max/next-offerwall-client
 # Not on pub.dev yet. Remove this line when the package is published there.
 publish_to: none

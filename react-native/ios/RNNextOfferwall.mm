@@ -1,7 +1,7 @@
 #import "RNNextOfferwall.h"
 
 #import <UIKit/UIKit.h>
-// The core (NextOfferwall.xcframework, built by this repository's CI from the same commit).
+// The core (NextOfferwall.xcframework, built from the same source as this repository).
 #import <NextOfferwall/NextOfferwall-Swift.h>
 
 @implementation RNNextOfferwall {

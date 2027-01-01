@@ -2,7 +2,7 @@
 import PackageDescription
 
 // NEXT Offerwall Mediation for Flutter, iOS side.
-// The core (NextOfferwall.xcframework) is built by this repository's CI from the same commit; it is not edited by hand.
+// The core (NextOfferwall.xcframework) is built from the same source as this repository; it is not edited by hand.
 let package = Package(
     name: "next_offerwall",
     platforms: [

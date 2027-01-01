@@ -2,7 +2,7 @@
 
 NEXT Offerwall Mediation lets an app open the offerwall chosen for each tap: a web offerwall in its own screen, or an offerwall the app already integrated.
 
-Version 1.0.1 — see [CHANGELOG.md](CHANGELOG.md).
+Version 1.0.2 — see [CHANGELOG.md](CHANGELOG.md).
 
 - **Integration cards** (every line to add, per offerwall and platform): [docs/integration-cards.md](docs/integration-cards.md)
 - Platform notes: [iOS](docs/notes-ios.md) · [Flutter, React Native, Unity](docs/notes-flutter-react-native-unity.md)
@@ -26,7 +26,7 @@ Add `NSCameraUsageDescription` to your Info.plist. Receipt and survey offers let
 
 ## Install
 
-All five packages come from this repository at the same tag. The tag is the version (`1.0.1`).
+All five packages come from this repository at the same tag. The tag is the version (`1.0.2`).
 
 **Android** (Android 5.0 / API 21 or later) — `settings.gradle.kts` and your app's `build.gradle.kts`:
 
@@ -40,7 +40,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("com.github.myoon-max:next-offerwall-client:1.0.1")
+    implementation("com.github.myoon-max:next-offerwall-client:1.0.2")
 }
 ```
 
@@ -58,19 +58,19 @@ dependencies:
     git:
       url: https://github.com/myoon-max/next-offerwall-client.git
       path: flutter
-      ref: 1.0.1
+      ref: 1.0.2
 ```
 
 **React Native**:
 
 ```sh
-npm install github:myoon-max/next-offerwall-client#1.0.1
+npm install github:myoon-max/next-offerwall-client#1.0.2
 ```
 
 **Unity** — Package Manager > Add package from git URL:
 
 ```
-https://github.com/myoon-max/next-offerwall-client.git?path=/unity#1.0.1
+https://github.com/myoon-max/next-offerwall-client.git?path=/unity#1.0.2
 ```
 
 Flutter and React Native apps also add the JitPack line shown under Android to their Android project: the Android

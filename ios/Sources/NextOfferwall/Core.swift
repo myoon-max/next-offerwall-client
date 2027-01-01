@@ -47,7 +47,7 @@ struct LayerOpenTicket {
 /// Decision flow. Rule number one: the offerwall button must never be blocked.
 /// Whatever goes wrong (settings off, time-out, no network, bad answer, unknown wall), the default offerwall opens.
 final class Core {
-    static let version = "1.0.1"
+    static let version = "1.0.2"
     static let defaultBaseUrl = "https://nextofferwall.com"
 
     private static let configTimeoutMs = 10_000
@@ -93,15 +93,21 @@ final class Core {
         /// The offerwall this button opened before the integration (show's defaultWall), cleaned; nil when not given.
         /// It stays with the tap until the tap is over.
         let tapDefault: String?
+        /// The app ID and app key the question was asked with.
+        let appId: String?
+        let appKey: String?
         var timeout: DispatchWorkItem?
 
-        init(host: AnyObject, config: RemoteConfig, userId: String, ad: AdId.Parsed, startedAt: Int64, tapDefault: String?) {
+        init(host: AnyObject, config: RemoteConfig, userId: String, ad: AdId.Parsed, startedAt: Int64, tapDefault: String?,
+             appId: String?, appKey: String?) {
             self.host = host
             self.config = config
             self.userId = userId
             self.ad = ad
             self.startedAt = startedAt
             self.tapDefault = tapDefault
+            self.appId = appId
+            self.appKey = appKey
         }
     }
 
@@ -110,12 +116,15 @@ final class Core {
         let failedWall: String
         let at: Int64
         let tapDefault: String?
+        /// The user ID at the tap of the web page screen.
+        let userId: String?
 
-        init(host: AnyObject, failedWall: String, at: Int64, tapDefault: String?) {
+        init(host: AnyObject, failedWall: String, at: Int64, tapDefault: String?, userId: String?) {
             self.host = host
             self.failedWall = failedWall
             self.at = at
             self.tapDefault = tapDefault
+            self.userId = userId
         }
     }
 
@@ -128,9 +137,12 @@ final class Core {
         let isDefault: Bool
         let answer: Decision?
         let tapDefault: String?
+        /// The user ID when the open call was asked for: the tap's user.
+        let userId: String?
         var timeout: DispatchWorkItem?
 
-        init(id: Int64, host: AnyObject, config: RemoteConfig, wall: String, decisionId: String?, isDefault: Bool, answer: Decision?, tapDefault: String?) {
+        init(id: Int64, host: AnyObject, config: RemoteConfig, wall: String, decisionId: String?, isDefault: Bool, answer: Decision?, tapDefault: String?,
+             userId: String?) {
             self.id = id
             self.host = host
             self.config = config
@@ -139,6 +151,7 @@ final class Core {
             self.isDefault = isDefault
             self.answer = answer
             self.tapDefault = tapDefault
+            self.userId = userId
         }
     }
 
@@ -165,6 +178,8 @@ final class Core {
     private weak var webviewHost: AnyObject?
     /// The tap's own default offerwall of the web page screen that is open (see Pending.tapDefault).
     private var webviewTapDefault: String?
+    /// The user ID at the tap of the web page screen that is open.
+    private var webviewUserId: String?
     /// True once an open call (the developer's own, or our web page screen) was made for the current tap.
     private var openAttempted = false
     /// An open call in Unity, Flutter or React Native code was asked for and has not answered yet.
@@ -495,8 +510,12 @@ final class Core {
                 try fallback(host, cfg, "key_rejected", nil, nil, nil, tapDefault)
                 return
             }
-            guard let uid = s.userId, !uid.isEmpty else {
-                Log.e("show: call setUserId before show. Opening your default offerwall.")
+            guard let uid = s.userId, !InputRules.noUserId(uid) else {
+                // An offerwall the app opens itself uses the app's own user ID and opens as before.
+                // A web offerwall is not opened without a user ID (openDefault says so in the log).
+                var opensWeb = false
+                if case .web(_)? = resolveDefault(cfg, nil, tapDefault) { opensWeb = true }
+                if !opensWeb { Log.e("show: call setUserId before show. Opening your default offerwall.") }
                 try fallback(host, cfg, "user_id_missing", nil, nil, nil, tapDefault)
                 return
             }
@@ -510,7 +529,8 @@ final class Core {
                 return
             }
             let url = decideUrl(s, place, uid, ad, tapDefault)
-            let p = Pending(host: host, config: cfg, userId: uid, ad: ad, startedAt: uptimeMs(), tapDefault: tapDefault)
+            let p = Pending(host: host, config: cfg, userId: uid, ad: ad, startedAt: uptimeMs(), tapDefault: tapDefault,
+                            appId: s.appId, appKey: s.appKey)
             let timeout = DispatchWorkItem { [weak self, weak p] in
                 if let self = self, let p = p { self.onDecideTimeout(p) }
             }
@@ -573,14 +593,42 @@ final class Core {
             Log.d("decide: time-out while the screen that asked is not in front; nothing opens (in front: \(platform.frontName()))")
             return
         }
+        if !InputRules.sameUser(p.userId, read({ $0.userId })) {
+            Log.d("decide: " + InputRules.userChanged)
+            return
+        }
         guarded(host, p.config, p.tapDefault) { try self.fallback(host, p.config, "timeout", nil, nil, nil, p.tapDefault) }
     }
 
+    /// The answer arrived after the wait for it was over (time-out, or a newer tap). Nothing opens and no decision is
+    /// used. An answer without a decision that names the server's default web offerwall is kept for the next tap, so
+    /// that a device on a slow network has something to open. Only for the app ID and app key in use now.
+    private func keepLateDefault(_ p: Pending, _ r: HttpResult) {
+        let d = Decision.from(r)
+        if d.keyRejected || d.decisionId != nil { return }
+        guard let web = d.webDefault(), let askedId = p.appId, let askedKey = p.appKey else { return }
+        var kept = false
+        write { s in
+            guard s.appId == askedId, s.appKey == askedKey else { return }
+            self.saveFallbackLocked(&s, askedId, web)
+            kept = true
+        }
+        if kept { Log.d("decide: the answer arrived after the wait was over; nothing opens. Its web offerwall is kept for the next tap.") }
+    }
+
     private func onDecideResult(_ p: Pending, _ r: HttpResult) {
-        if pending !== p { return }
+        if pending !== p {
+            keepLateDefault(p, r)
+            return
+        }
         clearPending()
         guard let host = p.host, platform.isOnScreen(host) else {
             Log.d("decide: the answer arrived while the screen that asked is not in front; nothing opens (in front: \(platform.frontName()))")
+            return
+        }
+        // The user logged out or another user logged in after the tap: an offerwall opened now would pay the wrong user.
+        if !InputRules.sameUser(p.userId, read({ $0.userId })) {
+            Log.d("decide: " + InputRules.userChanged)
             return
         }
         guarded(host, p.config, p.tapDefault) {
@@ -735,7 +783,12 @@ final class Core {
             openLayer(host, cfg, wall, nil, opener, true, answer, tapDefault)
         case .web(let w):
             let s = read { $0 }
-            try openWebview(host, cfg, w.wall, nil, w.urlTemplate ?? "", w, s.userId ?? "", AdId.parse(s.advertisingId), true, tapDefault)
+            // The page address carries the user ID. Without one, the reward of a finished offer has no user to go to.
+            guard let uid = s.userId, !InputRules.noUserId(uid) else {
+                Log.e(InputRules.noUserIdWeb)
+                return
+            }
+            try openWebview(host, cfg, w.wall, nil, w.urlTemplate ?? "", w, uid, AdId.parse(s.advertisingId), true, tapDefault)
         }
     }
 
@@ -766,7 +819,8 @@ final class Core {
     private func openLayer(_ host: AnyObject, _ cfg: RemoteConfig, _ wall: String, _ decisionId: String?, _ opener: LayerWallOpener,
                            _ isDefault: Bool, _ answer: Decision?, _ tapDefault: String?) {
         ackSeq += 1
-        let a = AwaitingAck(id: ackSeq, host: host, config: cfg, wall: wall, decisionId: decisionId, isDefault: isDefault, answer: answer, tapDefault: tapDefault)
+        let a = AwaitingAck(id: ackSeq, host: host, config: cfg, wall: wall, decisionId: decisionId, isDefault: isDefault, answer: answer, tapDefault: tapDefault,
+                            userId: read({ $0.userId }))
         let timeout = DispatchWorkItem { [weak self] in self?.onLayerTimeout(a) }
         a.timeout = timeout
         awaitingAck = a
@@ -842,6 +896,10 @@ final class Core {
             Log.d("the open call of \"\(a.wall)\" \(how) while the screen that asked is not in front; nothing more opens (in front: \(platform.frontName()))")
             return
         }
+        if !InputRules.sameUser(a.userId, read({ $0.userId })) {
+            Log.d("open: " + InputRules.userChanged)
+            return
+        }
         let reason = timedOut ? "open_ack_timeout" : "open_failed"
         guarded(host, a.config, a.tapDefault) {
             var wasTheDefault = a.isDefault
@@ -856,9 +914,13 @@ final class Core {
             // The default offerwall itself could not be opened by the app's code: next in the order is a web offerwall given by the server.
             let s = read { $0 }
             if let web = a.answer?.webDefault() ?? s.savedFallback, web.isOpenableWebPage {
+                guard let uid = s.userId, !InputRules.noUserId(uid) else {
+                    Log.e(LogText.defaultOpenCallAdvice(a.wall, timedOut, error, a.config.openAckTimeoutMs) + " " + InputRules.noUserIdWeb)
+                    return
+                }
                 Log.w(LogText.defaultOpenCallAdvice(a.wall, timedOut, error, a.config.openAckTimeoutMs) + " Opening a web offerwall.")
                 event(nil, "fallback", a.wall, ["reason": reason])
-                try openWebview(host, a.config, web.wall, nil, web.urlTemplate ?? "", web, s.userId ?? "", AdId.parse(s.advertisingId), true, a.tapDefault)
+                try openWebview(host, a.config, web.wall, nil, web.urlTemplate ?? "", web, uid, AdId.parse(s.advertisingId), true, a.tapDefault)
             } else {
                 Log.e(LogText.defaultOpenCallAdvice(a.wall, timedOut, error, a.config.openAckTimeoutMs) + " Turn on at least one web view offerwall in the portal, too.")
             }
@@ -880,6 +942,7 @@ final class Core {
                 afterWebview = nil
                 webviewHost = host
                 webviewTapDefault = tapDefault
+                webviewUserId = uid
                 try platform.openWebScreen(from: host, request: WebScreenRequest(
                     url: url, wall: wall, decisionId: decisionId, isDefault: isDefault,
                     externalRules: w?.externalRules ?? [], blockSchemes: w?.blockSchemes ?? [], closeOnBack: w?.closeOnBackContains ?? []
@@ -908,7 +971,8 @@ final class Core {
         runOnMain {
             self.event(decisionId, "page_error", wall, ["reason": reason])
             if !isDefault, let host = self.webviewHost {
-                self.afterWebview = AfterWebview(host: host, failedWall: wall, at: self.uptimeMs(), tapDefault: self.webviewTapDefault)
+                self.afterWebview = AfterWebview(host: host, failedWall: wall, at: self.uptimeMs(), tapDefault: self.webviewTapDefault,
+                                                 userId: self.webviewUserId)
             }
         }
     }
@@ -920,6 +984,10 @@ final class Core {
             self.afterWebview = nil
             guard let host = a.host else { return }
             if self.uptimeMs() - a.at >= Core.afterWebviewWindowMs { return }
+            if !InputRules.sameUser(a.userId, self.read({ $0.userId })) {
+                Log.d("page: " + InputRules.userChanged)
+                return
+            }
             let cfg = self.read { $0.config } ?? RemoteConfig.builtIn
             self.guarded(host, cfg, a.tapDefault) {
                 if case .web(let w)? = self.resolveDefault(cfg, nil, a.tapDefault), w.wall == a.failedWall { return }

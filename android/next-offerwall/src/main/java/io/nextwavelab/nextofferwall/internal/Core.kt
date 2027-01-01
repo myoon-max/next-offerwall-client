@@ -88,6 +88,8 @@ internal object Core {
     private var webviewHost: WeakReference<Activity>? = null
     /** The tap's own default offerwall of the web page screen that is open (see Pending.tapDefault). */
     private var webviewTapDefault: String? = null
+    /** The user ID at the tap of the web page screen that is open. */
+    private var webviewUserId: String? = null
     /** True once an open call (the developer's own, or our web page screen) was made for the current tap. */
     private var openAttempted = false
     private var lifecycleRegistered = false
@@ -100,7 +102,9 @@ internal object Core {
     /** tapDefault: the offerwall this button opened before the integration (show's defaultWall), cleaned; null when not given. It stays with the tap until the tap is over. */
     private class Pending(
         val activity: WeakReference<Activity>, val config: RemoteConfig, val userId: String, val ad: AdId.Parsed, val startedAt: Long,
-        val tapDefault: String?
+        val tapDefault: String?,
+        /** Which app ID and app key the question was asked with (Core.generation at the tap). */
+        val generation: Int
     ) {
         var timeout: Runnable? = null
     }
@@ -110,11 +114,15 @@ internal object Core {
         var activity: WeakReference<Activity>? = null
     }
 
-    private class AfterWebview(val host: WeakReference<Activity>, val failedWall: String, val at: Long, val tapDefault: String?)
+    private class AfterWebview(
+        val host: WeakReference<Activity>, val failedWall: String, val at: Long, val tapDefault: String?, val userId: String?
+    )
 
     private class AwaitingAck(
         val id: Long, val activity: WeakReference<Activity>, val config: RemoteConfig, val wall: String,
-        val decisionId: String?, val isDefault: Boolean, val answer: Decision?, val tapDefault: String?
+        val decisionId: String?, val isDefault: Boolean, val answer: Decision?, val tapDefault: String?,
+        /** The user ID when the open call was asked for: the tap's user. */
+        val userId: String?
     ) {
         var timeout: Runnable? = null
     }
@@ -372,8 +380,12 @@ internal object Core {
                 return
             }
             val uid = userId
-            if (uid.isNullOrEmpty()) {
-                Log.e("show: call setUserId before show. Opening your default offerwall.")
+            if (uid == null || InputRules.noUserId(uid)) {
+                // An offerwall the app opens itself uses the app's own user ID and opens as before.
+                // A web offerwall is not opened without a user ID (openDefault says so in the log).
+                if (resolveDefault(cfg, null, tapDefault) !is DefaultWall.Web) {
+                    Log.e("show: call setUserId before show. Opening your default offerwall.")
+                }
                 fallback(activity, cfg, "user_id_missing", null, null, null, tapDefault)
                 return
             }
@@ -388,7 +400,7 @@ internal object Core {
                 return
             }
             val url = decideUrl(place, uid, ad, tapDefault)
-            val p = Pending(WeakReference(activity), cfg, uid, ad, SystemClock.elapsedRealtime(), tapDefault)
+            val p = Pending(WeakReference(activity), cfg, uid, ad, SystemClock.elapsedRealtime(), tapDefault, generation)
             val timeout = Runnable { onDecideTimeout(p) }
             p.timeout = timeout
             pending = p
@@ -447,15 +459,27 @@ internal object Core {
             Log.d("decide: time-out while the screen that asked is not in front; nothing opens (in front: ${inFront()})")
             return
         }
+        if (!InputRules.sameUser(p.userId, userId)) {
+            Log.d("decide: ${InputRules.USER_CHANGED}")
+            return
+        }
         guarded(activity, p.config, p.tapDefault) { fallback(activity, p.config, "timeout", null, null, null, p.tapDefault) }
     }
 
     private fun onDecideResult(p: Pending, r: HttpResult) {
-        if (pending !== p) return
+        if (pending !== p) {
+            keepLateDefault(p, r)
+            return
+        }
         clearPending()
         val activity = p.activity.get()
         if (activity == null || !onScreen(activity)) {
             Log.d("decide: the answer arrived while the screen that asked is not in front; nothing opens (in front: ${inFront()})")
+            return
+        }
+        // The user logged out or another user logged in after the tap: an offerwall opened now would pay the wrong user.
+        if (!InputRules.sameUser(p.userId, userId)) {
+            Log.d("decide: ${InputRules.USER_CHANGED}")
             return
         }
         guarded(activity, p.config, p.tapDefault) {
@@ -497,6 +521,25 @@ internal object Core {
                 }
                 else -> fallback(activity, p.config, "unknown_type", id, wall, null, p.tapDefault)
             }
+        }
+    }
+
+    /**
+     * The answer arrived after the wait for it was over (time-out, or a newer tap). Nothing opens and no decision is
+     * used. An answer without a decision that names the server's default web offerwall is kept for the next tap, so
+     * that a device on a slow network has something to open. Only for the app ID and app key in use now.
+     */
+    private fun keepLateDefault(p: Pending, r: HttpResult) {
+        try {
+            if (p.generation != generation) return
+            val d = Decision.from(r)
+            if (d.keyRejected || d.decisionId != null) return
+            val web = d.webDefault() ?: return
+            val id = appId ?: return
+            saveFallback(id, web)
+            Log.d("decide: the answer arrived after the wait was over; nothing opens. Its web offerwall is kept for the next tap.")
+        } catch (t: Throwable) {
+            Log.d("decide: a late answer could not be read ($t)")
         }
     }
 
@@ -615,10 +658,15 @@ internal object Core {
             }
             is DefaultWall.Sdk -> openSdk(activity, cfg, def.wall, null, def.opener, true, tapDefault)
             is DefaultWall.Layer -> openLayer(activity, cfg, def.wall, null, def.opener, true, answer, tapDefault)
-            is DefaultWall.Web -> openWebview(
-                activity, cfg, def.config.wall, null, def.config.urlTemplate ?: "", def.config,
-                userId ?: "", AdId.parse(advertisingId), true, tapDefault
-            )
+            is DefaultWall.Web -> {
+                // The page address carries the user ID. Without one, the reward of a finished offer has no user to go to.
+                val uid = userId
+                if (uid == null || InputRules.noUserId(uid)) {
+                    Log.e(InputRules.NO_USER_ID_WEB)
+                    return
+                }
+                openWebview(activity, cfg, def.config.wall, null, def.config.urlTemplate ?: "", def.config, uid, AdId.parse(advertisingId), true, tapDefault)
+            }
         }
     }
 
@@ -656,7 +704,7 @@ internal object Core {
         activity: Activity, cfg: RemoteConfig, wall: String, decisionId: String?, opener: LayerSdkWallOpener,
         isDefault: Boolean, answer: Decision?, tapDefault: String?
     ) {
-        val a = AwaitingAck(++ackSeq, WeakReference(activity), cfg, wall, decisionId, isDefault, answer, tapDefault)
+        val a = AwaitingAck(++ackSeq, WeakReference(activity), cfg, wall, decisionId, isDefault, answer, tapDefault, userId)
         val timeout = Runnable { onLayerTimeout(a) }
         a.timeout = timeout
         awaitingAck = a
@@ -726,6 +774,10 @@ internal object Core {
             Log.d("the open call of \"${a.wall}\" ${if (timedOut) "did not answer in time" else "failed"} while the screen that asked is not in front; nothing more opens (in front: ${inFront()})")
             return
         }
+        if (!InputRules.sameUser(a.userId, userId)) {
+            Log.d("open: ${InputRules.USER_CHANGED}")
+            return
+        }
         val reason = if (timedOut) "open_ack_timeout" else "open_failed"
         guarded(activity, a.config, a.tapDefault) {
             val def = resolveDefault(a.config, a.answer, a.tapDefault)
@@ -739,13 +791,13 @@ internal object Core {
             } else {
                 // The default offerwall itself could not be opened by the app's code: next in the order is a web offerwall given by the server.
                 val web = a.answer?.webDefault() ?: savedFallback
-                if (web != null && web.isOpenableWebPage) {
+                val uid = userId
+                if (web != null && web.isOpenableWebPage && (uid == null || InputRules.noUserId(uid))) {
+                    Log.e("${LogText.defaultOpenCallAdvice(a.wall, timedOut, error, a.config.openAckTimeoutMs)} ${InputRules.NO_USER_ID_WEB}")
+                } else if (web != null && web.isOpenableWebPage && uid != null) {
                     Log.w("${LogText.defaultOpenCallAdvice(a.wall, timedOut, error, a.config.openAckTimeoutMs)} Opening a web offerwall.")
                     event(null, "fallback", a.wall, mapOf("reason" to reason))
-                    openWebview(
-                        activity, a.config, web.wall, null, web.urlTemplate ?: "", web,
-                        userId ?: "", AdId.parse(advertisingId), true, a.tapDefault
-                    )
+                    openWebview(activity, a.config, web.wall, null, web.urlTemplate ?: "", web, uid, AdId.parse(advertisingId), true, a.tapDefault)
                 } else {
                     Log.e("${LogText.defaultOpenCallAdvice(a.wall, timedOut, error, a.config.openAckTimeoutMs)} Turn on at least one web view offerwall in the portal, too.")
                 }
@@ -769,6 +821,7 @@ internal object Core {
                 afterWebview = null
                 webviewHost = WeakReference(activity)
                 webviewTapDefault = tapDefault
+                webviewUserId = uid
                 activity.startActivity(NextOfferwallActivity.intent(activity, url, wall, decisionId, w, isDefault))
             }
         } catch (t: Throwable) {
@@ -793,7 +846,9 @@ internal object Core {
         runOnMain {
             event(decisionId, "page_error", wall, mapOf("reason" to reason))
             val host = webviewHost?.get()
-            if (!isDefault && host != null) afterWebview = AfterWebview(WeakReference(host), wall, SystemClock.elapsedRealtime(), webviewTapDefault)
+            if (!isDefault && host != null) {
+                afterWebview = AfterWebview(WeakReference(host), wall, SystemClock.elapsedRealtime(), webviewTapDefault, webviewUserId)
+            }
         }
     }
 
@@ -842,6 +897,10 @@ internal object Core {
             if (a.host.get() !== activity) return
             afterWebview = null
             if (SystemClock.elapsedRealtime() - a.at >= AFTER_WEBVIEW_WINDOW_MS) return
+            if (!InputRules.sameUser(a.userId, userId)) {
+                Log.d("page: ${InputRules.USER_CHANGED}")
+                return
+            }
             val cfg = config ?: RemoteConfig.BUILT_IN
             guarded(activity, cfg, a.tapDefault) {
                 val def = resolveDefault(cfg, null, a.tapDefault)
@@ -906,6 +965,7 @@ internal object Core {
             afterWebview = null
             webviewHost = null
             webviewTapDefault = null
+            webviewUserId = null
         }
         if (Looper.myLooper() == Looper.getMainLooper()) work.run() else {
             val done = java.util.concurrent.CountDownLatch(1)

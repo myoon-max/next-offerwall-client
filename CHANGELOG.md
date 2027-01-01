@@ -2,6 +2,19 @@
 
 All five packages (Android, iOS, Flutter, React Native, Unity) carry the same version.
 
+## 1.0.2
+
+- A web offerwall does not open when no user ID is set (a user ID of only spaces counts as none). Call `setUserId`
+  before `show`. An offerwall your app opens itself opens as before.
+- When the user logs out, or another user logs in, between the tap and the open, nothing opens. The next tap opens
+  for the user who is logged in then.
+- A device on a slow network keeps the web offerwall of a server answer that arrived late and opens it on the next tap.
+- Unity on Android: with Minify on, the advertising ID class your game reads by its name stays in the app.
+- Integration cards: Tapjoy SDK 14.9.0 opens only on Android 7.0 or later; `setUserId(null)` at logout; the same
+  Margin and Virtual Currency settings for a new MyChips ad unit.
+- The iOS framework files no longer name the folder they were built in.
+- The package information names the license (Apache-2.0).
+
 ## 1.0.1
 
 - Works in Android apps that use Kotlin 1.8 or later.

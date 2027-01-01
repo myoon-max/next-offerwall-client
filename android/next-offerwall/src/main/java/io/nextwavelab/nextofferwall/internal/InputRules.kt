@@ -10,6 +10,16 @@ internal object InputRules {
     /** Counted as the server counts: in code points, so an emoji is one character. */
     fun userIdTooLong(value: String?): Boolean = value != null && value.codePointCount(0, value.length) > USER_ID_MAX
 
+    /** No user ID: not set, empty, or only spaces. */
+    fun noUserId(value: String?): Boolean = value.isNullOrBlank()
+
+    /** The user at the tap and the user now are the same: equal IDs, or no user ID both times. */
+    fun sameUser(atTap: String?, now: String?): Boolean =
+        if (noUserId(atTap) || noUserId(now)) noUserId(atTap) && noUserId(now) else atTap == now
+
+    const val NO_USER_ID_WEB = "show: call setUserId before show. A web offerwall does not open without a user ID."
+    const val USER_CHANGED = "the user changed while the answer was on its way; nothing opens"
+
     fun placementOk(value: String): Boolean = PLACEMENT.matches(value)
 
     fun placementAdvice(value: String): String {

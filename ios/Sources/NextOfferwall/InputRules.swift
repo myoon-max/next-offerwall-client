@@ -12,6 +12,21 @@ enum InputRules {
         return value.unicodeScalars.count > userIdMax
     }
 
+    /// No user ID: not set, empty, or only spaces.
+    static func noUserId(_ value: String?) -> Bool {
+        guard let value = value else { return true }
+        return value.unicodeScalars.allSatisfy { CharacterSet.whitespacesAndNewlines.contains($0) }
+    }
+
+    /// The user at the tap and the user now are the same: equal IDs, or no user ID both times.
+    static func sameUser(_ atTap: String?, _ now: String?) -> Bool {
+        if noUserId(atTap) || noUserId(now) { return noUserId(atTap) && noUserId(now) }
+        return atTap == now
+    }
+
+    static let noUserIdWeb = "show: call setUserId before show. A web offerwall does not open without a user ID."
+    static let userChanged = "the user changed while the answer was on its way; nothing opens"
+
     /// 1 to 64 characters of A-Z, a-z, 0-9, _ . : -
     static func placementOk(_ value: String) -> Bool {
         let u = Array(value.utf8)

@@ -52,7 +52,15 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "io.nextwavelab"
                 artifactId = "next-offerwall"
-                version = "1.0.1"
+                version = "1.0.2"
+                pom {
+                    licenses {
+                        license {
+                            name.set("Apache-2.0")
+                            url.set("https://www.apache.org/licenses/LICENSE-2.0")
+                        }
+                    }
+                }
             }
         }
     }

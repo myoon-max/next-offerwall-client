@@ -17,7 +17,7 @@ What is in the package:
 
 - `Runtime/` C# code. It passes calls on and runs your open calls on Unity's main thread. It decides nothing.
 - `Plugins/Android/next-offerwall.aar`, `Plugins/iOS/NextOfferwall.xcframework`: NEXT Offerwall Mediation for Android
-  and iOS (the cores). Both files are built by this repository's CI from the same commit; they are not edited by hand.
+  and iOS (the cores). Both files are built from the same source as this repository; they are not edited by hand.
 - `Plugins/Android/NextOfferwall.androidlib`: adds the Kotlin standard library to the Android build.
 - `Plugins/iOS/NextOfferwallUnity.mm`, `Editor/`: the connection to the iOS core and the step that embeds it in the app.
 

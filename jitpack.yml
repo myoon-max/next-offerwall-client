@@ -1,5 +1,5 @@
 # JitPack builds NEXT Offerwall Mediation for Android from a tag of this repository with the command below.
-# The same command runs in CI (workflow "cards", job "android"), so a tag that passed CI builds here too.
+# The same command builds the core before a version is tagged, so a tagged version builds here too.
 jdk:
   - openjdk17
 install:
